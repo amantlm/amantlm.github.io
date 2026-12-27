@@ -92,7 +92,7 @@ h1{letter-spacing:-1.8px;font-weight:800}
 
 .trust-points{display:flex;flex-wrap:wrap;gap:9px 17px;margin-top:17px;color:#315b43;font-size:13px;font-weight:650}.trust-points span{display:inline-flex;align-items:center;gap:6px}.trust-points b{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#dcebd9;color:#286548;font-size:12px}.featureGrid{grid-template-columns:repeat(3,minmax(0,1fr))}.feature{background:#fffdf7;border-color:#dfe5d8}.featureIcon{background:#e7efdf;color:#286548}.feature h3{color:#263d2d}.feature p{color:#647267}.hero-note{color:#536b59}
 @media(max-width:620px){.trust-points{gap:8px 12px;font-size:12px}.featureGrid{grid-template-columns:1fr}}
-.cardTop{height:160px}.cardIcon{display:block;width:100%;height:100%;font-size:initial;filter:none}.cardPreview{display:block;width:100%;height:100%}
+.card{cursor:pointer}.cardTop{height:160px}.cardIcon{display:block;width:100%;height:100%;font-size:initial;filter:none}.cardPreview{display:block;width:100%;height:100%}
 @media(max-width:620px){.cardTop{height:140px}}
 </style>
 </head>
@@ -280,6 +280,15 @@ h1{letter-spacing:-1.8px;font-weight:800}
     });
   }
 
+  function bindCardNavigation(){
+    $('cards').addEventListener('click',event=>{
+      if(event.target.closest('a,button')) return;
+      const card=event.target.closest('.card');
+      const activityLink=card&&card.querySelector('.openLink');
+      if(activityLink) window.location.assign(activityLink.href);
+    });
+  }
+
   function filter(){
     const q=$('search').value.trim().toLowerCase(),
           g=$('grade').value,
@@ -362,6 +371,7 @@ h1{letter-spacing:-1.8px;font-weight:800}
   }));
   ['search','grade','subject'].forEach(id=>$(id).addEventListener('input',filter));
 
+  bindCardNavigation();
   bindShareButtons();
   setLang('hi');
   loadTLMs();
