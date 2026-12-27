@@ -794,6 +794,8 @@
     // Language Toggle
     function toggleLanguage() {
       currentLang = currentLang === 'hi' ? 'en' : 'hi';
+      localStorage.setItem('tlm-language', currentLang);
+      document.documentElement.lang = currentLang;
       const d = dict[currentLang];
 
       document.getElementById('langBtn').innerText = currentLang === 'hi' ? '🌐 English' : '🌐 हिंदी';
@@ -829,6 +831,7 @@
     // Initial Launch
     renderTLM();
     renderQuizQuestion();
+    if (localStorage.getItem('tlm-language') === 'en') toggleLanguage();
   </script>
 </body>
 </html>

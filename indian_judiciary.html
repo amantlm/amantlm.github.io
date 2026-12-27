@@ -1054,6 +1054,8 @@
         // Language Switcher Function
         function toggleLanguage() {
             currentLang = currentLang === 'hi' ? 'en' : 'hi';
+            localStorage.setItem('tlm-language', currentLang);
+            document.documentElement.lang = currentLang;
             applyLanguage();
         }
 
@@ -1497,6 +1499,7 @@
             selectCourt('district');
             updateSimulationUI();
             loadJudgeScenario();
+            if (localStorage.getItem('tlm-language') === 'en') toggleLanguage();
         });
     </script>
 </body>

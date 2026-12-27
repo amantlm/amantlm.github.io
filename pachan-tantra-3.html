@@ -91,7 +91,7 @@ const E=[
 const U={hi:{t:'🍞 पाचन तंत्र की यात्रा',s:'अंक',lb:'🌐 English',ih:'रोटी का सफ़र शुरू करें',ip:'रोटी के एक टुकड़े के साथ मुँह से गुदा तक पूरा पाचन तंत्र पार करें। हर पड़ाव पर काम करें, देखें क्या होता है, फिर सवाल का जवाब दें। हर सही जवाब पर 10 अंक (दूसरी कोशिश पर 5)।',go:'🍞 खेल शुरू करें',nx:'आगे भेजें ▶',rs:'परिणाम देखें 🏆',eh:'शाबाश! 🎉',sr:'आपके अंक',m1:'पाचन विशेषज्ञ 🏆',m2:'बहुत अच्छे 👍',m3:'फिर कोशिश करें 💪',ep:'रोटी मुँह से चलकर ग्रास नली, आमाशय, छोटी आँत और बड़ी आँत से होती हुई मलाशय व गुदा तक पहुँची। पोषक तत्व रक्त में गए और अपशिष्ट बाहर निकल गया।',ag:'🔁 फिर से खेलें'},
 en:{t:'🍞 Journey of Digestion',s:'Score',lb:'🌐 हिन्दी',ih:"Start the roti's journey",ip:'Follow a piece of roti from the mouth to the anus through the whole digestive system. At each stop do the action, see what happens, then answer the question. Every correct answer gives 10 points (5 on the second try).',go:'🍞 Start game',nx:'Send it ahead ▶',rs:'See result 🏆',eh:'Well done! 🎉',sr:'Your score',m1:'Digestion expert 🏆',m2:'Very good 👍',m3:'Try again 💪',ep:'The roti travelled through the food pipe, stomach, small intestine and large intestine to the rectum and anus. Nutrients went into the blood and waste left the body.',ag:'🔁 Play again'}};
 const M={'यकृत':'Liver','अग्न्याशय':'Pancreas','आमाशय':'Stomach','मुँह':'Mouth','ग्रास नली':'Food pipe','छोटी आँत':'Small intestine','बड़ी आँत':'Large intestine','मलाशय':'Rectum','गुदा':'Anus'};
-let L='hi',ph='intro',acted=false,done=false,arrived=false,wr=[],ord=[],busy=false;
+let L=localStorage.getItem('tlm-language')==='en'?'en':'hi',ph='intro',acted=false,done=false,arrived=false,wr=[],ord=[],busy=false;
 const D=k=>(L=='en'?E:S)[k],u=x=>U[L][x];
 function render(){document.documentElement.lang=L;$('lg').textContent=u('lb');$('ti').textContent=u('t');$('sl').textContent=u('s');
 svg.querySelectorAll('text').forEach(t=>{const h=t.dataset.h||(t.dataset.h=t.textContent);t.textContent=L=='en'?(M[h]||h):h});mark();
@@ -109,6 +109,6 @@ if(a=='go'){ph='stage';stage(0)}else if(a=='ac')act();
 else if(a=='o'){const i=+b.dataset.i;if(i==0){done=true;score+=first?10:5;$('sc').textContent=score;render();const n=P.querySelector('[data-a=nx]');n&&n.focus()}else{first=false;wr.push(i);render()}}
 else if(a=='nx'){if(cur<6)stage(cur+1);else{ph='end';cur=7;render();confetti()}}
 else if(a=='again')reset()};
-$('lg').onclick=()=>{L=L=='hi'?'en':'hi';render()};
+$('lg').onclick=()=>{L=L=='hi'?'en':'hi';localStorage.setItem('tlm-language',L);render()};
 reset();
 </script></body></html>

@@ -1018,8 +1018,10 @@
     const footerGradeBadge = document.getElementById('footerGradeBadge');
 
     // --- Language Switcher Handler ---
-    function setLanguage(lang) {
+    function setLanguage(lang, persist = true) {
       state.lang = lang;
+      if (persist) localStorage.setItem('tlm-language', lang);
+      document.documentElement.lang = lang;
       const dict = i18n[lang];
 
       if (lang === 'hi') {
@@ -1446,7 +1448,7 @@
 
     // Initial Trigger on Page Load
     window.onload = function() {
-      setLanguage('hi');
+      setLanguage(localStorage.getItem('tlm-language') === 'en' ? 'en' : 'hi', false);
     };
   </script>
 </body>

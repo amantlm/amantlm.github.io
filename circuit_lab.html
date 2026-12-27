@@ -483,6 +483,7 @@
 
     document.getElementById('langBtn').addEventListener('click',()=>{
       lang = lang==='en' ? 'hi' : 'en';
+      localStorage.setItem('tlm-language',lang);
       document.documentElement.lang = lang;
       document.getElementById('langBtn').textContent = lang==='en' ? '🇮🇳 हिन्दी' : '🇬🇧 English';
       document.querySelectorAll('[data-en]').forEach(el=>{ el.textContent = el.dataset[lang]; });
@@ -490,6 +491,10 @@
     });
 
     render();
+    if(localStorage.getItem('tlm-language')==='hi'){
+      lang='en';
+      document.getElementById('langBtn').click();
+    }
   })();
 </script>
 </body>

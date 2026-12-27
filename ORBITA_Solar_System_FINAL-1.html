@@ -82,9 +82,10 @@ button.active{background:rgba(125,211,252,.18);border-color:rgba(125,211,252,.55
 <div class="vignette"></div>
 
 <header class="topbar">
-  <div class="brand"><div class="brandMark"></div><div><b>ORBITA</b><small>हिंदी इंटरैक्टिव सौरमंडल</small></div></div>
+  <div class="brand"><div class="brandMark"></div><div><b>ORBITA</b><small data-hi="हिंदी इंटरैक्टिव सौरमंडल" data-en="Interactive Solar System">हिंदी इंटरैक्टिव सौरमंडल</small></div></div>
   <div class="actions">
     <a href="index.html" style="display:inline-flex;align-items:center;flex:0 0 auto;padding:10px 13px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.06);color:var(--text);text-decoration:none;font:800 12px system-ui,sans-serif;backdrop-filter:blur(8px)">← Back to Home</a>
+    <button id="languageToggle" type="button">English</button>
     <button id="pause">Ⅱ रोकें</button>
     <button data-speed="0.5">0.5×</button>
     <button class="active" data-speed="1">1×</button>
@@ -95,14 +96,14 @@ button.active{background:rgba(125,211,252,.18);border-color:rgba(125,211,252,.55
   </div>
 </header>
 
-<div class="hint">🖱️/☝️ खींचें = दृश्य बदलें · स्क्रॉल/पिंच = ज़ूम · ग्रह/सूर्य पर टैप करें = जानकारी</div>
-<div class="legend"><i></i> कक्षाएँ सीखने के लिए स्पष्ट रूप से व्यवस्थित हैं • 8×/24× पर धीमे ग्रह भी साफ़ दिखेंगे</div>
+<div class="hint" data-hi="🖱️/☝️ खींचें = दृश्य बदलें · स्क्रॉल/पिंच = ज़ूम · ग्रह/सूर्य पर टैप करें = जानकारी" data-en="🖱️/☝️ Drag to move · Scroll/pinch to zoom · Tap a planet or the Sun for details">🖱️/☝️ खींचें = दृश्य बदलें · स्क्रॉल/पिंच = ज़ूम · ग्रह/सूर्य पर टैप करें = जानकारी</div>
+<div class="legend"><i></i><span data-hi="कक्षाएँ सीखने के लिए स्पष्ट रूप से व्यवस्थित हैं • 8×/24× पर धीमे ग्रह भी साफ़ दिखेंगे" data-en="Orbits are arranged clearly for learning • Slow planets are easier to see at 8×/24×">कक्षाएँ सीखने के लिए स्पष्ट रूप से व्यवस्थित हैं • 8×/24× पर धीमे ग्रह भी साफ़ दिखेंगे</span></div>
 <div class="creator">Created by Aman Singhal</div>
 
 <section class="mission" id="mission">
   <button class="close" id="missionClose">×</button>
-  <h3>🎯 Solar System Mission</h3>
-  <p>ग्रह पर टैप करके मिशन पूरा करें। सही उत्तर पर अंक मिलेंगे।</p>
+  <h3 data-hi="🎯 सौरमंडल मिशन" data-en="🎯 Solar System Mission">🎯 Solar System Mission</h3>
+  <p data-hi="ग्रह पर टैप करके मिशन पूरा करें। सही उत्तर पर अंक मिलेंगे।" data-en="Tap the planets to complete the mission. Earn points for correct answers.">ग्रह पर टैप करके मिशन पूरा करें। सही उत्तर पर अंक मिलेंगे।</p>
   <div class="task" id="missionTask">मिशन शुरू करने के लिए “शुरू करें” दबाएँ।</div>
   <div class="score" id="missionScore">स्कोर: 0 / 0</div>
   <button id="missionStart" style="margin-top:10px">▶ शुरू करें</button>
@@ -111,18 +112,20 @@ button.active{background:rgba(125,211,252,.18);border-color:rgba(125,211,252,.55
 <section class="panel" id="panel">
  <button class="close" id="close">×</button>
  <div class="planetTitle"><div class="planetDot" id="pDot"></div><div><h2 id="pName">पृथ्वी</h2><div class="sub" id="pType">स्थलीय ग्रह</div></div></div>
- <div class="fact"><span>सूर्य से दूरी</span><b id="pDist"></b></div>
- <div class="fact"><span>व्यास</span><b id="pDia"></b></div>
- <div class="fact"><span>परिक्रमण काल</span><b id="pपरिक्रमण काल"></b></div>
- <div class="fact"><span>मुख्य तथ्य</span><b id="pFact"></b></div>
- <div class="note" id="pNote"></div><div class="note" style="color:#9ddcff">💡 8× और 24× गति का उपयोग करके अरुण व वरुण की धीमी परिक्रमा भी स्पष्ट रूप से देखी जा सकती है।</div>
+ <div class="fact"><span data-hi="सूर्य से दूरी" data-en="Distance from the Sun">सूर्य से दूरी</span><b id="pDist"></b></div>
+ <div class="fact"><span data-hi="व्यास" data-en="Diameter">व्यास</span><b id="pDia"></b></div>
+ <div class="fact"><span data-hi="परिक्रमण काल" data-en="Orbital period">परिक्रमण काल</span><b id="pपरिक्रमण काल"></b></div>
+ <div class="fact"><span data-hi="मुख्य तथ्य" data-en="Key fact">मुख्य तथ्य</span><b id="pFact"></b></div>
+ <div class="note" id="pNote"></div><div class="note" style="color:#9ddcff" data-hi="💡 8× और 24× गति का उपयोग करके अरुण व वरुण की धीमी परिक्रमा भी स्पष्ट रूप से देखी जा सकती है।" data-en="💡 Use 8× and 24× speed to clearly observe the slow orbits of Uranus and Neptune.">💡 8× और 24× गति का उपयोग करके अरुण व वरुण की धीमी परिक्रमा भी स्पष्ट रूप से देखी जा सकती है।</div>
 </section>
 
 <script>
 const canvas=document.getElementById('space'),ctx=canvas.getContext('2d');
 let W=innerWidth,H=innerHeight,DPR=Math.min(devicePixelRatio||1,2);
-let cx=W/2,cy=H/2, zoom=1, panX=0,panY=0, paused=false, speed=1, showनाम=true;
+let cx=W/2,cy=H/2, zoom=1, panX=0,panY=0, paused=false, speed=1, showनाम=true, currentLanguage=localStorage.getItem("tlm-language")==="en"?"en":"hi";
 const TAU=Math.PI*2;
+function localized(item,field){return currentLanguage==="en"?(item[field+"En"]||item[field]):item[field]}
+function planetName(planet){return localized(planet,"name")}
 
 const sunInfo={
  name:"सूर्य", type:"तारा · सौरमंडल का केंद्र", color:"#ffd54a",
@@ -130,24 +133,26 @@ const sunInfo={
  dia:"लगभग 13.92 लाख किमी",
  year:"अपनी धुरी पर लगभग 25–35 दिन (अक्षांश के अनुसार)",
  fact:"सौरमंडल के कुल द्रव्यमान का लगभग 99.8% सूर्य में है",
- note:"सूर्य एक तारा है और इसके गुरुत्वाकर्षण के कारण ग्रह इसकी परिक्रमा करते हैं। सूर्य मुख्यतः हाइड्रोजन और हीलियम से बना है। इसके केंद्र में नाभिकीय संलयन से ऊर्जा बनती है, जो प्रकाश और ऊष्मा के रूप में बाहर आती है।"
+ note:"सूर्य एक तारा है और इसके गुरुत्वाकर्षण के कारण ग्रह इसकी परिक्रमा करते हैं। सूर्य मुख्यतः हाइड्रोजन और हीलियम से बना है। इसके केंद्र में नाभिकीय संलयन से ऊर्जा बनती है, जो प्रकाश और ऊष्मा के रूप में बाहर आती है।",
+ nameEn:"Sun",typeEn:"Star · center of the solar system",distEn:"Average distance from Earth: about 149.6 million km",diaEn:"About 1.392 million km",yearEn:"About 25–35 days rotation (by latitude)",factEn:"The Sun contains about 99.8% of the solar system's total mass",noteEn:"The Sun is a star, and its gravity keeps the planets in orbit. It is mainly made of hydrogen and helium. Nuclear fusion in its core produces energy that radiates as light and heat."
 };
 
 const moonInfo={
  name:"चंद्रमा", type:"पृथ्वी का प्राकृतिक उपग्रह", color:"#bfc6d1",
  dist:"पृथ्वी से औसत दूरी लगभग 3,84,400 किमी", dia:"लगभग 3,475 किमी",
  year:"लगभग 27.3 दिन (नाक्षत्र मास)", fact:"पृथ्वी का एकमात्र प्राकृतिक उपग्रह",
- note:"चंद्रमा पृथ्वी की परिक्रमा करता है। इसकी कक्षा भी पूर्ण वृत्त नहीं बल्कि थोड़ी दीर्घवृत्ताकार है। चंद्रमा के गुरुत्वाकर्षण का समुद्र के ज्वार-भाटे पर महत्वपूर्ण प्रभाव पड़ता है।"
+ note:"चंद्रमा पृथ्वी की परिक्रमा करता है। इसकी कक्षा भी पूर्ण वृत्त नहीं बल्कि थोड़ी दीर्घवृत्ताकार है। चंद्रमा के गुरुत्वाकर्षण का समुद्र के ज्वार-भाटे पर महत्वपूर्ण प्रभाव पड़ता है।",
+ nameEn:"Moon",typeEn:"Earth's natural satellite",distEn:"Average distance from Earth: about 384,400 km",diaEn:"About 3,475 km",yearEn:"About 27.3 days (sidereal month)",factEn:"Earth's only natural satellite",noteEn:"The Moon orbits Earth in a slightly elliptical path. Its gravity has an important effect on ocean tides."
 };
 const planets=[
- {name:"बुध",ecc:0.206,type:"स्थलीय ग्रह",color:"#a9a9a9",orbit:.105,size:6.7,period:88,dist:"5.79 करोड़ किमी",dia:"4,879 किमी",year:"88 पृथ्वी दिवस",fact:"सबसे छोटा ग्रह",note:"बुध सूर्य के सबसे निकट का ग्रह है और इसका वायुमंडल बहुत पतला है.",phase:.2},
- {name:"शुक्र",ecc:0.007,type:"स्थलीय ग्रह",color:"#e8b66b",orbit:.155,size:9.5,period:224.7,dist:"10.82 करोड़ किमी",dia:"12,104 किमी",year:"224.7 पृथ्वी दिवस",fact:"सबसे गर्म ग्रह",note:"शुक्र का घना कार्बन डाइऑक्साइड वायुमंडल ऊष्मा को रोकता है.",phase:1.4},
- {name:"पृथ्वी",ecc:0.017,type:"स्थलीय ग्रह · हमारा घर",color:"#4da6ff",orbit:.205,size:10.8,period:365.25,dist:"14.96 करोड़ किमी",dia:"12,742 किमी",year:"365.25 दिन",fact:"तरल जल वाला ग्रह",note:"पृथ्वी पर प्रचुर मात्रा में तरल जल और ज्ञात जीवन मौजूद है.",phase:2.7,earth:true},
- {name:"मंगल",ecc:0.094,type:"स्थलीय ग्रह",color:"#d66a45",orbit:.255,size:8.6,period:687,dist:"22.79 करोड़ किमी",dia:"6,779 किमी",year:"687 पृथ्वी दिवस",fact:"लाल ग्रह",note:"मंगल की सतह पर मौजूद लौह खनिजों के कारण यह लाल दिखाई देता है.",phase:4.1},
- {name:"बृहस्पति",ecc:0.049,type:"गैस दानव",color:"#d8b184",orbit:.34,size:20,period:4332.6,dist:"77.85 करोड़ किमी",dia:"1,39,820 किमी",year:"11.86 पृथ्वी वर्ष",fact:"सबसे बड़ा ग्रह",note:"बृहस्पति सौरमंडल का सबसे बड़ा ग्रह है और इसका शक्तिशाली चुंबकीय क्षेत्र है.",phase:5.2},
- {name:"शनि",ecc:0.057,type:"गैस दानव",color:"#e8d09a",orbit:.43,size:18,period:10759,dist:"1.43 अरब किमी",dia:"1,16,460 किमी",year:"29.45 पृथ्वी वर्ष",fact:"सुंदर वलय प्रणाली",note:"शनि के वलय मुख्यतः बर्फ और चट्टान के असंख्य छोटे टुकड़ों से बने हैं.",phase:.7,rings:true},
- {name:"अरुण",ecc:0.047,type:"हिम दानव",color:"#8ee6e8",orbit:.515,size:13.5,period:30687,dist:"2.87 अरब किमी",dia:"50,724 किमी",year:"84 पृथ्वी वर्ष",fact:"लगभग अपनी करवट पर घूमता है",note:"अरुण की धुरी लगभग 98° झुकी हुई है, इसलिए यह अपनी करवट पर घूमता हुआ प्रतीत होता है.",phase:2.1},
- {name:"वरुण",ecc:0.009,type:"हिम दानव",color:"#4d78e8",orbit:.60,size:13,period:60190,dist:"4.50 अरब किमी",dia:"49,244 किमी",year:"164.8 पृथ्वी वर्ष",fact:"सूर्य से सबसे दूर का ग्रह",note:"वरुण पर सौरमंडल की सबसे तेज हवाओं में से कुछ चलती हैं.",phase:3.6}
+ {name:"बुध",nameEn:"Mercury",ecc:0.206,type:"स्थलीय ग्रह",typeEn:"Terrestrial planet",color:"#a9a9a9",orbit:.105,size:6.7,period:88,dist:"5.79 करोड़ किमी",distEn:"57.9 million km",dia:"4,879 किमी",diaEn:"4,879 km",year:"88 पृथ्वी दिवस",yearEn:"88 Earth days",fact:"सबसे छोटा ग्रह",factEn:"Smallest planet",note:"बुध सूर्य के सबसे निकट का ग्रह है और इसका वायुमंडल बहुत पतला है.",noteEn:"Mercury is the closest planet to the Sun and has a very thin atmosphere.",phase:.2},
+ {name:"शुक्र",nameEn:"Venus",ecc:0.007,type:"स्थलीय ग्रह",typeEn:"Terrestrial planet",color:"#e8b66b",orbit:.155,size:9.5,period:224.7,dist:"10.82 करोड़ किमी",distEn:"108.2 million km",dia:"12,104 किमी",diaEn:"12,104 km",year:"224.7 पृथ्वी दिवस",yearEn:"224.7 Earth days",fact:"सबसे गर्म ग्रह",factEn:"Hottest planet",note:"शुक्र का घना कार्बन डाइऑक्साइड वायुमंडल ऊष्मा को रोकता है.",noteEn:"Venus's dense carbon dioxide atmosphere traps heat.",phase:1.4},
+ {name:"पृथ्वी",nameEn:"Earth",ecc:0.017,type:"स्थलीय ग्रह · हमारा घर",typeEn:"Terrestrial planet · our home",color:"#4da6ff",orbit:.205,size:10.8,period:365.25,dist:"14.96 करोड़ किमी",distEn:"149.6 million km",dia:"12,742 किमी",diaEn:"12,742 km",year:"365.25 दिन",yearEn:"365.25 days",fact:"तरल जल वाला ग्रह",factEn:"Planet with liquid water",note:"पृथ्वी पर प्रचुर मात्रा में तरल जल और ज्ञात जीवन मौजूद है.",noteEn:"Earth has abundant liquid water and the only life currently known.",phase:2.7,earth:true},
+ {name:"मंगल",nameEn:"Mars",ecc:0.094,type:"स्थलीय ग्रह",typeEn:"Terrestrial planet",color:"#d66a45",orbit:.255,size:8.6,period:687,dist:"22.79 करोड़ किमी",distEn:"227.9 million km",dia:"6,779 किमी",diaEn:"6,779 km",year:"687 पृथ्वी दिवस",yearEn:"687 Earth days",fact:"लाल ग्रह",factEn:"The Red Planet",note:"मंगल की सतह पर मौजूद लौह खनिजों के कारण यह लाल दिखाई देता है.",noteEn:"Iron minerals on Mars's surface give it a reddish appearance.",phase:4.1},
+ {name:"बृहस्पति",nameEn:"Jupiter",ecc:0.049,type:"गैस दानव",typeEn:"Gas giant",color:"#d8b184",orbit:.34,size:20,period:4332.6,dist:"77.85 करोड़ किमी",distEn:"778.5 million km",dia:"1,39,820 किमी",diaEn:"139,820 km",year:"11.86 पृथ्वी वर्ष",yearEn:"11.86 Earth years",fact:"सबसे बड़ा ग्रह",factEn:"Largest planet",note:"बृहस्पति सौरमंडल का सबसे बड़ा ग्रह है और इसका शक्तिशाली चुंबकीय क्षेत्र है.",noteEn:"Jupiter is the largest planet in the solar system and has a powerful magnetic field.",phase:5.2},
+ {name:"शनि",nameEn:"Saturn",ecc:0.057,type:"गैस दानव",typeEn:"Gas giant",color:"#e8d09a",orbit:.43,size:18,period:10759,dist:"1.43 अरब किमी",distEn:"1.43 billion km",dia:"1,16,460 किमी",diaEn:"116,460 km",year:"29.45 पृथ्वी वर्ष",yearEn:"29.45 Earth years",fact:"सुंदर वलय प्रणाली",factEn:"Beautiful ring system",note:"शनि के वलय मुख्यतः बर्फ और चट्टान के असंख्य छोटे टुकड़ों से बने हैं.",noteEn:"Saturn's rings are made mainly of countless small pieces of ice and rock.",phase:.7,rings:true},
+ {name:"अरुण",nameEn:"Uranus",ecc:0.047,type:"हिम दानव",typeEn:"Ice giant",color:"#8ee6e8",orbit:.515,size:13.5,period:30687,dist:"2.87 अरब किमी",distEn:"2.87 billion km",dia:"50,724 किमी",diaEn:"50,724 km",year:"84 पृथ्वी वर्ष",yearEn:"84 Earth years",fact:"लगभग अपनी करवट पर घूमता है",factEn:"Rotates nearly on its side",note:"अरुण की धुरी लगभग 98° झुकी हुई है, इसलिए यह अपनी करवट पर घूमता हुआ प्रतीत होता है.",noteEn:"Uranus's axis is tilted by about 98°, so it appears to rotate on its side.",phase:2.1},
+ {name:"वरुण",nameEn:"Neptune",ecc:0.009,type:"हिम दानव",typeEn:"Ice giant",color:"#4d78e8",orbit:.60,size:13,period:60190,dist:"4.50 अरब किमी",distEn:"4.50 billion km",dia:"49,244 किमी",diaEn:"49,244 km",year:"164.8 पृथ्वी वर्ष",yearEn:"164.8 Earth years",fact:"सूर्य से सबसे दूर का ग्रह",factEn:"Farthest planet from the Sun",note:"वरुण पर सौरमंडल की सबसे तेज हवाओं में से कुछ चलती हैं.",noteEn:"Neptune has some of the fastest winds in the solar system.",phase:3.6}
 ];
 
 function resize(){
@@ -248,8 +253,9 @@ function drawPlanet(p,pos){
  if(showनाम){
    ctx.font=`800 ${Math.max(11,Math.min(15,Math.min(W,H)/48))}px system-ui`;
    ctx.textAlign="center";
-   ctx.lineWidth=4;ctx.strokeStyle="rgba(0,0,0,.72)";ctx.strokeText(p.name,x,y-s-11);
-   ctx.fillStyle="#f4f7ff";ctx.fillText(p.name,x,y-s-11);
+   const label=planetName(p);
+   ctx.lineWidth=4;ctx.strokeStyle="rgba(0,0,0,.72)";ctx.strokeText(label,x,y-s-11);
+   ctx.fillStyle="#f4f7ff";ctx.fillText(label,x,y-s-11);
  }
 }
 
@@ -296,37 +302,50 @@ function hitTest(x,y){
 function showPlanet(p){
  selected=p;
  document.getElementById('panel').classList.add('show');
- document.getElementById('pName').textContent=p.name;
- document.getElementById('pType').textContent=p.type;
- document.getElementById('pDist').textContent=p.dist;
- document.getElementById('pDia').textContent=p.dia;
- document.getElementById('pपरिक्रमण काल').textContent=p.year;
- document.getElementById('pFact').textContent=p.fact;
- document.getElementById('pNote').textContent=p.note;
+ document.getElementById('pName').textContent=localized(p,"name");
+ document.getElementById('pType').textContent=localized(p,"type");
+ document.getElementById('pDist').textContent=localized(p,"dist");
+ document.getElementById('pDia').textContent=localized(p,"dia");
+ document.getElementById('pपरिक्रमण काल').textContent=localized(p,"year");
+ document.getElementById('pFact').textContent=localized(p,"fact");
+ document.getElementById('pNote').textContent=localized(p,"note");
  document.getElementById('pDot').style.color=p.color;
  document.getElementById('pDot').style.background=p.color;
 }
 document.getElementById('close').onclick=()=>{document.getElementById('panel').classList.remove('show');selected=null;};
 
 const missionData=[
- {q:"सूर्य के सबसे निकट ग्रह पर टैप करें।",answer:"बुध"},
- {q:"लाल ग्रह पर टैप करें।",answer:"मंगल"},
- {q:"सौरमंडल के सबसे बड़े ग्रह पर टैप करें।",answer:"बृहस्पति"},
- {q:"सुंदर वलयों वाले ग्रह पर टैप करें।",answer:"शनि"},
- {q:"हमारा घर कौन-सा ग्रह है? उस पर टैप करें।",answer:"पृथ्वी"},
- {q:"सूर्य से सबसे दूर वाले ग्रह पर टैप करें।",answer:"वरुण"}
+ {q:"सूर्य के सबसे निकट ग्रह पर टैप करें।",qEn:"Tap the planet closest to the Sun.",answer:"बुध"},
+ {q:"लाल ग्रह पर टैप करें।",qEn:"Tap the Red Planet.",answer:"मंगल"},
+ {q:"सौरमंडल के सबसे बड़े ग्रह पर टैप करें।",qEn:"Tap the largest planet in the solar system.",answer:"बृहस्पति"},
+ {q:"सुंदर वलयों वाले ग्रह पर टैप करें।",qEn:"Tap the planet with the beautiful rings.",answer:"शनि"},
+ {q:"हमारा घर कौन-सा ग्रह है? उस पर टैप करें।",qEn:"Which planet is our home? Tap it.",answer:"पृथ्वी"},
+ {q:"सूर्य से सबसे दूर वाले ग्रह पर टैप करें।",qEn:"Tap the planet farthest from the Sun.",answer:"वरुण"}
 ];
 let missionIndex=-1, missionScore=0, missionActive=false;
+const uiLabels={
+ hi:{pause:"Ⅱ रोकें",resume:"▶ चलाएँ",labels:"नाम",mission:"🎯 मिशन",reset:"दृश्य रीसेट",start:"▶ शुरू करें",score:"स्कोर",waiting:"मिशन शुरू करने के लिए “शुरू करें” दबाएँ।",complete:"🎉 मिशन पूरा!",wrong:"❌ अभी सही ग्रह नहीं। संकेत:",right:"✓ सही ग्रह!"},
+ en:{pause:"Ⅱ Pause",resume:"▶ Resume",labels:"Names",mission:"🎯 Mission",reset:"Reset view",start:"▶ Start",score:"Score",waiting:"Press “Start” to begin the mission.",complete:"🎉 Mission complete!",wrong:"❌ Not the right planet yet. Hint:",right:"✓ Correct planet!"}
+};
+function updateLanguageControls(){
+ const labels=uiLabels[currentLanguage];
+ document.getElementById('pause').textContent=paused?labels.resume:labels.pause;
+ document.getElementById('labels').textContent=labels.labels;
+ document.getElementById('missionBtn').textContent=labels.mission;
+ document.getElementById('reset').textContent=labels.reset;
+ document.getElementById('missionStart').textContent=labels.start;
+ document.getElementById('languageToggle').textContent=currentLanguage==="hi"?"English":"हिंदी";
+}
 function updateMission(){
  const task=document.getElementById('missionTask');
- if(!missionActive){task.textContent="मिशन शुरू करने के लिए “शुरू करें” दबाएँ।";return}
+ if(!missionActive){task.textContent=uiLabels[currentLanguage].waiting;return}
  if(missionIndex>=missionData.length){
-   task.innerHTML=`<span class="ok">🎉 मिशन पूरा! आपका स्कोर ${missionScore} / ${missionData.length} है।</span>`;
-   document.getElementById('missionScore').textContent=`स्कोर: ${missionScore} / ${missionData.length}`;
+   task.innerHTML=`<span class="ok">${uiLabels[currentLanguage].complete} ${currentLanguage==="hi"?"आपका स्कोर":"Your score"} ${missionScore} / ${missionData.length} ${currentLanguage==="hi"?"है।":"."}</span>`;
+   document.getElementById('missionScore').textContent=`${uiLabels[currentLanguage].score}: ${missionScore} / ${missionData.length}`;
    return;
  }
- task.textContent=`मिशन ${missionIndex+1}: ${missionData[missionIndex].q}`;
- document.getElementById('missionScore').textContent=`स्कोर: ${missionScore} / ${missionData.length}`;
+ task.textContent=`${currentLanguage==="hi"?"मिशन":"Mission"} ${missionIndex+1}: ${missionData[missionIndex][currentLanguage==="hi"?"q":"qEn"]}`;
+ document.getElementById('missionScore').textContent=`${uiLabels[currentLanguage].score}: ${missionScore} / ${missionData.length}`;
 }
 document.getElementById('missionBtn').onclick=()=>{
  document.getElementById('mission').classList.add('show');
@@ -348,12 +367,12 @@ showPlanet=function(p){
      updateMission();
    } else {
      const task=document.getElementById('missionTask');
-     task.innerHTML=`❌ अभी सही ग्रह नहीं। संकेत: <b>${missionData[missionIndex].q}</b>`;
+     task.innerHTML=`${uiLabels[currentLanguage].wrong} <b>${missionData[missionIndex][currentLanguage==="hi"?"q":"qEn"]}</b>`;
    }
  }
 };
 
-document.getElementById('pause').onclick=e=>{paused=!paused;e.target.textContent=paused?"▶ चलाएँ":"Ⅱ रोकें";if(paused){speed=0}else{speed=currentSpeed}};
+document.getElementById('pause').onclick=e=>{paused=!paused;e.target.textContent=paused?uiLabels[currentLanguage].resume:uiLabels[currentLanguage].pause;if(paused){speed=0}else{speed=currentSpeed}};
 let currentSpeed=1;
 document.querySelectorAll('[data-speed]').forEach(b=>b.onclick=()=>{
  currentSpeed=+b.dataset.speed;if(!paused)speed=currentSpeed;
@@ -361,6 +380,20 @@ document.querySelectorAll('[data-speed]').forEach(b=>b.onclick=()=>{
 });
 document.getElementById('labels').onclick=e=>{showनाम=!showनाम;e.target.classList.toggle('active',showनाम)};
 document.getElementById('reset').onclick=()=>{zoom=1;panX=0;panY=0};
+document.getElementById('languageToggle').addEventListener('click',()=>{
+ currentLanguage=currentLanguage==="hi"?"en":"hi";
+ localStorage.setItem("tlm-language",currentLanguage);
+ document.documentElement.lang=currentLanguage;
+ document.querySelectorAll('[data-hi][data-en]').forEach(element=>{element.textContent=element.dataset[currentLanguage];});
+ updateLanguageControls();
+ if(selected)oldShowPlanet(selected);
+ updateMission();
+});
+if(currentLanguage==="en"){
+ document.documentElement.lang=currentLanguage;
+ document.querySelectorAll('[data-hi][data-en]').forEach(element=>{element.textContent=element.dataset[currentLanguage];});
+}
+updateLanguageControls();
 
 let dragging=false,lastX=0,lastY=0, pointers=new Map(), pinchStart=0, pinchZoom=1;
 function pointerDistance(){

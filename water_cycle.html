@@ -216,6 +216,7 @@ $('playBtn').addEventListener('click',()=>{
 });
 $('langBtn').addEventListener('click',()=>{
  english=!english;
+ localStorage.setItem('tlm-language',english?'en':'hi');
  quizEnglish=english;
  document.documentElement.lang=english?'en':'hi';
  $('langBtn').textContent=english?'🌐 English / हिंदी':'🌐 हिंदी / English';
@@ -267,6 +268,7 @@ function quizReset(){qi=0;qs=0;quizRender();}
 document.getElementById('quizNext').addEventListener('click',quizNext);document.getElementById('quizRestart').addEventListener('click',quizReset);document.getElementById('quizPlayAgain').addEventListener('click',quizReset);
 
 quizRender();
+if(localStorage.getItem('tlm-language')==='en')$('langBtn').click();
 </script>
 </body>
 </html>

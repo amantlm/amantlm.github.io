@@ -111,24 +111,25 @@
           🍕
         </div>
         <div class="leading-tight">
-          <h1 class="text-lg sm:text-2xl font-black tracking-wide">जादुई भिन्न बेकरी</h1>
-          <p class="text-[11px] sm:text-xs text-amber-100 font-sans hidden xs:block">Magic Fraction Bakery • करके सीखें भिन्न</p>
+          <h1 class="text-lg sm:text-2xl font-black tracking-wide" data-hi="जादुई भिन्न बेकरी" data-en="Magic Fraction Bakery">जादुई भिन्न बेकरी</h1>
+          <p class="text-[11px] sm:text-xs text-amber-100 font-sans hidden xs:block" data-hi="Magic Fraction Bakery • करके सीखें भिन्न" data-en="Learn fractions by doing">Magic Fraction Bakery • करके सीखें भिन्न</p>
         </div>
       </div>
 
       <!-- Mode Selector & Controls -->
       <div class="flex items-center gap-1.5 sm:gap-3">
+        <button id="languageToggle" type="button" class="px-2.5 py-1.5 rounded-xl bg-amber-800 text-white border border-amber-400/50 text-xs font-black transition">English</button>
         <!-- Modes -->
         <div class="flex bg-amber-800/80 p-0.5 sm:p-1 rounded-2xl border border-amber-400/40 text-xs font-black">
           <button id="btnModeShop" onclick="setAppMode('shop')" class="px-2.5 sm:px-4 py-1.5 rounded-xl bg-amber-400 text-amber-950 shadow-sm transition active:scale-95 flex items-center gap-1">
             <i class="fa-solid fa-store"></i>
-            <span class="hidden sm:inline">दुकान ऑर्डर</span>
-            <span class="sm:hidden">ऑर्डर</span>
+            <span class="hidden sm:inline" data-hi="दुकान ऑर्डर" data-en="Shop orders">दुकान ऑर्डर</span>
+            <span class="sm:hidden" data-hi="ऑर्डर" data-en="Shop">ऑर्डर</span>
           </button>
           <button id="btnModeEquiv" onclick="setAppMode('equiv')" class="px-2.5 sm:px-4 py-1.5 rounded-xl text-amber-100 hover:text-white transition active:scale-95 flex items-center gap-1">
             <i class="fa-solid fa-scale-balanced"></i>
-            <span class="hidden sm:inline">तुल्य भिन्न जादू</span>
-            <span class="sm:hidden">तुलना</span>
+            <span class="hidden sm:inline" data-hi="तुल्य भिन्न जादू" data-en="Equivalent fractions">तुल्य भिन्न जादू</span>
+            <span class="sm:hidden" data-hi="तुलना" data-en="Compare">तुलना</span>
           </button>
         </div>
 
@@ -166,14 +167,14 @@
         <!-- Speech Balloon -->
         <div class="relative bg-amber-50 border-2 border-amber-300 rounded-2xl p-2.5 sm:p-3.5 shadow-xs flex-1">
           <div class="text-[10px] sm:text-xs text-amber-800 font-extrabold uppercase tracking-wide flex items-center gap-1">
-            <i class="fa-solid fa-receipt"></i> ग्राहक का नया ऑर्डर:
+            <i class="fa-solid fa-receipt"></i> <span data-hi="ग्राहक का नया ऑर्डर:" data-en="New customer order:">ग्राहक का नया ऑर्डर:</span>
           </div>
           <div id="customerSpeech" class="text-sm sm:text-base md:text-lg font-black text-slate-800 leading-snug mt-0.5">
             "शेफ! मुझे ठीक <span class="text-rose-600 bg-rose-100 px-2 py-0.5 rounded-lg border border-rose-300">2/6</span> पिज़्ज़ा चाहिए! पहले नीचे कटर से पिज़्ज़ा काटो और फिर टुकड़े परोसो!"
           </div>
           <div id="customerHint" class="text-[11px] sm:text-xs text-emerald-800 bg-emerald-50 rounded-lg sm:rounded-xl px-2 py-1 mt-1.5 border border-emerald-200 font-bold flex items-center gap-1">
             <i class="fa-solid fa-lightbulb text-amber-500"></i>
-            <span>टिप: नीचे कटर टूल से पहले तय करें कि कितने बराबर भाग (हर) काटने हैं!</span>
+            <span id="customerHintText">टिप: नीचे कटर टूल से पहले तय करें कि कितने बराबर भाग (हर) काटने हैं!</span>
           </div>
         </div>
       </div>
@@ -181,7 +182,7 @@
       <!-- Target Fraction Card & Primary Serve Button -->
       <div class="flex items-center justify-between sm:justify-end gap-3 bg-gradient-to-r from-amber-100/90 to-orange-100/90 p-2.5 sm:p-3.5 rounded-2xl border-2 border-amber-300 flex-shrink-0">
         <div class="text-center px-2 sm:px-3 border-r-2 border-amber-300/80">
-          <span class="text-[10px] sm:text-xs font-black text-amber-900 block uppercase">मांगी गई भिन्न</span>
+          <span class="text-[10px] sm:text-xs font-black text-amber-900 block uppercase" data-hi="मांगी गई भिन्न" data-en="Requested fraction">मांगी गई भिन्न</span>
           <div class="flex flex-col items-center justify-center font-black text-2xl sm:text-3xl text-rose-700 leading-none mt-0.5">
             <span id="targetNum">2</span>
             <div class="w-7 sm:w-8 h-1 bg-rose-700 rounded-full my-0.5"></div>
@@ -191,7 +192,7 @@
 
         <button onclick="servePizzaOrder()" class="flex-1 sm:flex-initial px-4 sm:px-6 py-2.5 sm:py-3.5 bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white font-black text-sm sm:text-lg rounded-2xl shadow-lg border-b-4 border-emerald-700 flex items-center justify-center gap-2 transition cursor-pointer">
           <i class="fa-solid fa-bell text-yellow-200 animate-wiggle"></i>
-          <span>परोसें (Serve)!</span>
+          <span data-hi="परोसें (Serve)!" data-en="Serve!">परोसें (Serve)!</span>
         </button>
       </div>
     </div>
@@ -206,18 +207,18 @@
         <div class="w-full flex items-center justify-between border-b-2 border-amber-100 pb-2 mb-2 gap-2">
           <!-- Item shape -->
           <div class="flex items-center gap-1 sm:gap-1.5">
-            <span class="text-xs font-black text-amber-950 hidden xs:inline">व्यंजन:</span>
+            <span class="text-xs font-black text-amber-950 hidden xs:inline" data-hi="व्यंजन:" data-en="Food:">व्यंजन:</span>
             <button onclick="setFoodType('pizza')" id="foodBtnPizza" class="px-2.5 sm:px-3 py-1 rounded-xl text-xs font-black bg-amber-500 text-white shadow-sm flex items-center gap-1 transition">
-              <span>🍕 गोल पिज़्ज़ा</span>
+              <span data-hi="🍕 गोल पिज़्ज़ा" data-en="🍕 Round pizza">🍕 गोल पिज़्ज़ा</span>
             </button>
             <button onclick="setFoodType('cake')" id="foodBtnCake" class="px-2.5 sm:px-3 py-1 rounded-xl text-xs font-black bg-amber-100 text-amber-900 hover:bg-amber-200 flex items-center gap-1 transition">
-              <span>🍰 चौकोर केक</span>
+              <span data-hi="🍰 चौकोर केक" data-en="🍰 Square cake">🍰 चौकोर केक</span>
             </button>
           </div>
 
           <!-- Toppings -->
           <div class="flex items-center gap-1 text-xs">
-            <span class="text-amber-800 font-bold hidden sm:inline">स्वाद:</span>
+            <span class="text-amber-800 font-bold hidden sm:inline" data-hi="स्वाद:" data-en="Topping:">स्वाद:</span>
             <button onclick="setTopping('mix')" id="topBtnMix" class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-amber-400 border border-amber-600 font-bold text-sm shadow-xs" title="सब्जियाँ">🍄</button>
             <button onclick="setTopping('pepperoni')" id="topBtnPep" class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-amber-100 border border-amber-300 font-bold text-sm shadow-xs" title="टमाटर">🍅</button>
             <button onclick="setTopping('choco')" id="topBtnChoco" class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-amber-100 border border-amber-300 font-bold text-sm shadow-xs" title="चॉकलेट">🍫</button>
@@ -268,32 +269,32 @@
           <!-- Cutter Buttons Grid: Optimized for big thumbs on mobile and pointer on desktop -->
           <div class="grid grid-cols-4 sm:grid-cols-7 gap-1.5" id="cutterButtonsRow">
             <button onclick="cutPizzaInto(1)" id="cutterBtn_1" class="cutter-btn py-2 px-1 rounded-xl text-xs font-black border-2 transition flex flex-col items-center justify-center bg-white hover:bg-amber-100 text-slate-800 border-amber-200 active:scale-95">
-              <span class="text-[9px] sm:text-[10px] opacity-75">हर (Den)</span>
-              <span class="text-xs sm:text-sm font-black">1 भाग</span>
+              <span class="text-[9px] sm:text-[10px] opacity-75" data-hi="हर (Den)" data-en="Denominator">हर (Den)</span>
+              <span class="text-xs sm:text-sm font-black" data-hi="1 भाग" data-en="1 part">1 भाग</span>
             </button>
             <button onclick="cutPizzaInto(2)" id="cutterBtn_2" class="cutter-btn py-2 px-1 rounded-xl text-xs font-black border-2 transition flex flex-col items-center justify-center bg-white hover:bg-amber-100 text-slate-800 border-amber-200 active:scale-95">
-              <span class="text-[9px] sm:text-[10px] opacity-75">हर (Den)</span>
-              <span class="text-xs sm:text-sm font-black">2 भाग</span>
+              <span class="text-[9px] sm:text-[10px] opacity-75" data-hi="हर (Den)" data-en="Denominator">हर (Den)</span>
+              <span class="text-xs sm:text-sm font-black" data-hi="2 भाग" data-en="2 parts">2 भाग</span>
             </button>
             <button onclick="cutPizzaInto(3)" id="cutterBtn_3" class="cutter-btn py-2 px-1 rounded-xl text-xs font-black border-2 transition flex flex-col items-center justify-center bg-white hover:bg-amber-100 text-slate-800 border-amber-200 active:scale-95">
-              <span class="text-[9px] sm:text-[10px] opacity-75">हर (Den)</span>
-              <span class="text-xs sm:text-sm font-black">3 भाग</span>
+              <span class="text-[9px] sm:text-[10px] opacity-75" data-hi="हर (Den)" data-en="Denominator">हर (Den)</span>
+              <span class="text-xs sm:text-sm font-black" data-hi="3 भाग" data-en="3 parts">3 भाग</span>
             </button>
             <button onclick="cutPizzaInto(4)" id="cutterBtn_4" class="cutter-btn py-2 px-1 rounded-xl text-xs font-black border-2 transition flex flex-col items-center justify-center bg-white hover:bg-amber-100 text-slate-800 border-amber-200 active:scale-95">
-              <span class="text-[9px] sm:text-[10px] opacity-75">हर (Den)</span>
-              <span class="text-xs sm:text-sm font-black">4 भाग</span>
+              <span class="text-[9px] sm:text-[10px] opacity-75" data-hi="हर (Den)" data-en="Denominator">हर (Den)</span>
+              <span class="text-xs sm:text-sm font-black" data-hi="4 भाग" data-en="4 parts">4 भाग</span>
             </button>
             <button onclick="cutPizzaInto(6)" id="cutterBtn_6" class="cutter-btn py-2 px-1 rounded-xl text-xs font-black border-2 transition flex flex-col items-center justify-center bg-white hover:bg-amber-100 text-slate-800 border-amber-200 active:scale-95">
-              <span class="text-[9px] sm:text-[10px] opacity-75">हर (Den)</span>
-              <span class="text-xs sm:text-sm font-black">6 भाग</span>
+              <span class="text-[9px] sm:text-[10px] opacity-75" data-hi="हर (Den)" data-en="Denominator">हर (Den)</span>
+              <span class="text-xs sm:text-sm font-black" data-hi="6 भाग" data-en="6 parts">6 भाग</span>
             </button>
             <button onclick="cutPizzaInto(8)" id="cutterBtn_8" class="cutter-btn py-2 px-1 rounded-xl text-xs font-black border-2 transition flex flex-col items-center justify-center bg-white hover:bg-amber-100 text-slate-800 border-amber-200 active:scale-95">
-              <span class="text-[9px] sm:text-[10px] opacity-75">हर (Den)</span>
-              <span class="text-xs sm:text-sm font-black">8 भाग</span>
+              <span class="text-[9px] sm:text-[10px] opacity-75" data-hi="हर (Den)" data-en="Denominator">हर (Den)</span>
+              <span class="text-xs sm:text-sm font-black" data-hi="8 भाग" data-en="8 parts">8 भाग</span>
             </button>
             <button onclick="cutPizzaInto(12)" id="cutterBtn_12" class="cutter-btn py-2 px-1 rounded-xl text-xs font-black border-2 transition flex flex-col items-center justify-center bg-white hover:bg-amber-100 text-slate-800 border-amber-200 active:scale-95 col-span-2 sm:col-span-1">
-              <span class="text-[9px] sm:text-[10px] opacity-75">हर (Den)</span>
-              <span class="text-xs sm:text-sm font-black">12 भाग</span>
+              <span class="text-[9px] sm:text-[10px] opacity-75" data-hi="हर (Den)" data-en="Denominator">हर (Den)</span>
+              <span class="text-xs sm:text-sm font-black" data-hi="12 भाग" data-en="12 parts">12 भाग</span>
             </button>
           </div>
         </div>
@@ -302,17 +303,17 @@
         <div class="w-full flex items-center justify-between mt-2.5 pt-2 border-t-2 border-amber-100 text-xs font-bold gap-2 flex-wrap">
           <div class="flex items-center gap-1.5 sm:gap-2">
             <button onclick="selectAllSlices()" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 transition active:scale-95">
-              <i class="fa-solid fa-circle-check mr-1"></i>पूरा पिज़्ज़ा
+              <i class="fa-solid fa-circle-check mr-1"></i><span data-hi="पूरा पिज़्ज़ा" data-en="Whole pizza">पूरा पिज़्ज़ा</span>
             </button>
             <button onclick="clearSlices()" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 transition active:scale-95">
-              <i class="fa-solid fa-rotate-left mr-1"></i>खाली करें
+              <i class="fa-solid fa-rotate-left mr-1"></i><span data-hi="खाली करें" data-en="Clear">खाली करें</span>
             </button>
           </div>
 
           <!-- Speech Readout Button -->
           <button onclick="speakCurrentFraction()" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition flex items-center gap-1.5 font-black active:scale-95">
             <i class="fa-solid fa-volume-high text-indigo-500"></i>
-            <span>बोलकर सुनें</span>
+            <span data-hi="बोलकर सुनें" data-en="Read aloud">बोलकर सुनें</span>
           </button>
         </div>
       </div>
@@ -327,7 +328,7 @@
               <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-xl bg-rose-500 text-white flex items-center justify-center text-xs shadow-xs">
                 <i class="fa-solid fa-calculator"></i>
               </span>
-              <span>प्लेट में बना हुआ भिन्न</span>
+              <span data-hi="प्लेट में बना हुआ भिन्न" data-en="Fraction on the plate">प्लेट में बना हुआ भिन्न</span>
             </h2>
             <span class="text-[10px] sm:text-[11px] font-black text-amber-800 bg-amber-100 px-2 py-0.5 rounded-lg border border-amber-300" id="liveMatchBadge">
               कटर से पिज़्ज़ा काटें
@@ -348,12 +349,12 @@
             <div class="flex flex-col gap-1 text-xs">
               <div class="flex items-center gap-1.5">
                 <span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span>
-                <span class="font-bold text-slate-700">अंश (चुने टुकड़े):</span>
+                <span class="font-bold text-slate-700" data-hi="अंश (चुने टुकड़े):" data-en="Numerator (selected parts):">अंश (चुने टुकड़े):</span>
                 <span id="lblNumWords" class="font-black text-rose-600 text-sm">0</span>
               </div>
               <div class="flex items-center gap-1.5">
                 <span class="w-2.5 h-2.5 rounded-full bg-amber-700 inline-block"></span>
-                <span class="font-bold text-slate-700">हर (कुल भाग):</span>
+                <span class="font-bold text-slate-700" data-hi="हर (कुल भाग):" data-en="Denominator (total parts):">हर (कुल भाग):</span>
                 <span id="lblDenWords" class="font-black text-amber-800 text-sm">?</span>
               </div>
               <div class="mt-1 pt-1 border-t border-amber-200 text-amber-900 font-extrabold text-[11px]" id="fractionHindiName">
@@ -365,11 +366,11 @@
           <!-- Decimal & Simplified Fraction Values -->
           <div class="grid grid-cols-2 gap-2 text-center">
             <div class="p-2 bg-sky-50 rounded-xl border border-sky-200">
-              <span class="text-[9px] sm:text-[10px] uppercase font-bold text-sky-700 block">दशमलव मान</span>
+              <span class="text-[9px] sm:text-[10px] uppercase font-bold text-sky-700 block" data-hi="दशमलव मान" data-en="Decimal value">दशमलव मान</span>
               <span id="displayDecimal" class="text-sm sm:text-base font-black text-sky-900">0.00</span>
             </div>
             <div class="p-2 bg-emerald-50 rounded-xl border border-emerald-200">
-              <span class="text-[9px] sm:text-[10px] uppercase font-bold text-emerald-700 block">सरलतम रूप</span>
+              <span class="text-[9px] sm:text-[10px] uppercase font-bold text-emerald-700 block" data-hi="सरलतम रूप" data-en="Simplest form">सरलतम रूप</span>
               <span id="displaySimplified" class="text-sm sm:text-base font-black text-emerald-900">0</span>
             </div>
           </div>
@@ -377,7 +378,7 @@
           <!-- Visual Bar Model -->
           <div>
             <div class="flex justify-between text-[10px] sm:text-[11px] font-bold text-slate-600 mb-1">
-              <span>पट्टी पर निरूपण (Bar Model):</span>
+              <span data-hi="पट्टी पर निरूपण (Bar Model):" data-en="Bar model:">पट्टी पर निरूपण (Bar Model):</span>
               <span id="stripFractionLabel" class="font-black text-amber-900">0 हिस्सा</span>
             </div>
             <div class="w-full h-3.5 sm:h-4 bg-slate-100 rounded-full overflow-hidden border border-slate-300 flex">
@@ -390,10 +391,10 @@
         <div class="bg-amber-100/70 rounded-2xl sm:rounded-3xl p-3.5 sm:p-4 border-2 border-amber-300 text-xs flex flex-col gap-1.5">
           <div class="font-black text-amber-950 flex items-center gap-1.5">
             <i class="fa-solid fa-graduation-cap text-amber-700 text-sm"></i>
-            <span>शेफ का जादुई नियम (Chef's Rule):</span>
+            <span data-hi="शेफ का जादुई नियम (Chef's Rule):" data-en="The chef's magic rule:">शेफ का जादुई नियम (Chef's Rule):</span>
           </div>
           <p class="text-slate-700 leading-relaxed font-semibold text-[11px] sm:text-xs">
-            अगर ग्राहक ने <b>2/6</b> मांगा है, तो आप <b>6 टुकड़ों में से 2 टुकड़े</b> दे सकते हैं। लेकिन अगर आप <b>3 टुकड़ों में से 1 टुकड़ा</b> देंगे, तो भी बिल्कुल बराबर पिज़्ज़ा मिलेगा! क्योंकि <b>2/6 = 1/3 (तुल्य भिन्न)</b> होता है!
+            <span data-hi="अगर ग्राहक ने 2/6 मांगा है, तो आप 6 टुकड़ों में से 2 टुकड़े दे सकते हैं। लेकिन अगर आप 3 टुकड़ों में से 1 टुकड़ा देंगे, तो भी बिल्कुल बराबर पिज़्ज़ा मिलेगा! क्योंकि 2/6 = 1/3 (तुल्य भिन्न) होता है!" data-en="If a customer asks for 2/6, you can serve 2 of 6 slices. Serving 1 of 3 slices gives exactly the same amount, because 2/6 = 1/3 (equivalent fractions)!">अगर ग्राहक ने <b>2/6</b> मांगा है, तो आप <b>6 टुकड़ों में से 2 टुकड़े</b> दे सकते हैं। लेकिन अगर आप <b>3 टुकड़ों में से 1 टुकड़ा</b> देंगे, तो भी बिल्कुल बराबर पिज़्ज़ा मिलेगा! क्योंकि <b>2/6 = 1/3 (तुल्य भिन्न)</b> होता है!</span>
           </p>
         </div>
       </div>
@@ -404,13 +405,13 @@
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-4 pb-3 border-b-2 border-amber-100">
         <div>
           <div class="flex items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-xs font-black border border-indigo-200">जादुई प्रयोगशाला</span>
-            <h2 class="text-base sm:text-xl font-black text-slate-900">तुल्य भिन्न की तुलना (Equivalent Fractions Magic)</h2>
+            <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-xs font-black border border-indigo-200" data-hi="जादुई प्रयोगशाला" data-en="Magic lab">जादुई प्रयोगशाला</span>
+            <h2 class="text-base sm:text-xl font-black text-slate-900" data-hi="तुल्य भिन्न की तुलना (Equivalent Fractions Magic)" data-en="Compare equivalent fractions">तुल्य भिन्न की तुलना (Equivalent Fractions Magic)</h2>
           </div>
-          <p class="text-xs text-slate-500 mt-0.5">देखें कि अलग-अलग टुकड़े होने पर भी पिज्जा का कुल आकार कैसे 100% बराबर रहता है!</p>
+          <p class="text-xs text-slate-500 mt-0.5" data-hi="देखें कि अलग-अलग टुकड़े होने पर भी पिज्जा का कुल आकार कैसे 100% बराबर रहता है!" data-en="See how the total pizza amount stays exactly equal even when it is cut into different numbers of slices!">देखें कि अलग-अलग टुकड़े होने पर भी पिज्जा का कुल आकार कैसे 100% बराबर रहता है!</p>
         </div>
         <button onclick="setAppMode('shop')" class="px-3.5 py-2 bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs rounded-xl shadow transition flex items-center gap-1.5 self-start sm:self-auto active:scale-95">
-          <i class="fa-solid fa-arrow-left"></i> वापस दुकान पर आएं
+          <i class="fa-solid fa-arrow-left"></i><span data-hi="वापस दुकान पर आएं" data-en="Back to shop">वापस दुकान पर आएं</span>
         </button>
       </div>
 
@@ -420,7 +421,7 @@
         <!-- Left Pizza Model 1 -->
         <div class="bg-amber-50/70 p-3.5 sm:p-4 rounded-2xl border-2 border-amber-200 flex flex-col items-center">
           <div class="flex items-center justify-between w-full mb-2">
-            <span class="font-black text-amber-950 text-xs sm:text-sm">पहला पिज़्ज़ा (A):</span>
+            <span class="font-black text-amber-950 text-xs sm:text-sm" data-hi="पहला पिज़्ज़ा (A):" data-en="First pizza (A):">पहला पिज़्ज़ा (A):</span>
             <div class="text-sm sm:text-base font-black text-rose-600 bg-white px-2.5 py-0.5 rounded-lg border border-amber-300">
               <span id="eqA_num">1</span> / <span id="eqA_den">3</span>
             </div>
@@ -429,7 +430,7 @@
             <canvas id="equivCanvas1" class="w-full h-full rounded-full border-4 border-white shadow-md"></canvas>
           </div>
           <div class="w-full mt-3 flex items-center justify-between gap-1 text-xs font-bold">
-            <span class="text-[11px] sm:text-xs">टुकड़े (हर):</span>
+            <span class="text-[11px] sm:text-xs" data-hi="टुकड़े (हर):" data-en="Slices (denominator):">टुकड़े (हर):</span>
             <div class="flex gap-1">
               <button onclick="setEquivA(2)" class="px-2.5 py-1 rounded-lg bg-white text-slate-700 border border-slate-300 font-bold active:scale-95">2</button>
               <button onclick="setEquivA(3)" class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-bold active:scale-95">3</button>
@@ -442,7 +443,7 @@
         <!-- Right Pizza Model 2 -->
         <div class="bg-amber-50/70 p-3.5 sm:p-4 rounded-2xl border-2 border-amber-200 flex flex-col items-center">
           <div class="flex items-center justify-between w-full mb-2">
-            <span class="font-black text-amber-950 text-xs sm:text-sm">दूसरा पिज़्ज़ा (B):</span>
+            <span class="font-black text-amber-950 text-xs sm:text-sm" data-hi="दूसरा पिज़्ज़ा (B):" data-en="Second pizza (B):">दूसरा पिज़्ज़ा (B):</span>
             <div class="text-sm sm:text-base font-black text-indigo-600 bg-white px-2.5 py-0.5 rounded-lg border border-amber-300">
               <span id="eqB_num">2</span> / <span id="eqB_den">6</span>
             </div>
@@ -451,7 +452,7 @@
             <canvas id="equivCanvas2" class="w-full h-full rounded-full border-4 border-white shadow-md"></canvas>
           </div>
           <div class="w-full mt-3 flex items-center justify-between gap-1 text-xs font-bold">
-            <span class="text-[11px] sm:text-xs">टुकड़े (हर):</span>
+            <span class="text-[11px] sm:text-xs" data-hi="टुकड़े (हर):" data-en="Slices (denominator):">टुकड़े (हर):</span>
             <div class="flex gap-1">
               <button onclick="setEquivB(4)" class="px-2.5 py-1 rounded-lg bg-white text-slate-700 border border-slate-300 font-bold active:scale-95">4</button>
               <button onclick="setEquivB(6)" class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-bold active:scale-95">6</button>
@@ -466,7 +467,7 @@
       <div id="equivVerdictBox" class="mt-4 p-3.5 sm:p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-300 flex items-center justify-center gap-2 sm:gap-3 text-center">
         <span class="text-xl sm:text-2xl">✨</span>
         <div class="text-xs sm:text-sm font-black text-emerald-950">
-          जादू! <span class="text-rose-600 font-black text-sm sm:text-base" id="lblEqA">1/3</span> और <span class="text-indigo-600 font-black text-sm sm:text-base" id="lblEqB">2/6</span> दोनों बिल्कुल <b>बराबर (तुल्य भिन्न)</b> हैं! खाने के लिए दोनों में बराबर पिज़्ज़ा मिलेगा!
+          <span id="equivVerdictText">जादू! <span class="text-rose-600 font-black text-sm sm:text-base" id="lblEqA">1/3</span> और <span class="text-indigo-600 font-black text-sm sm:text-base" id="lblEqB">2/6</span> दोनों बिल्कुल <b>बराबर (तुल्य भिन्न)</b> हैं! खाने के लिए दोनों में बराबर पिज़्ज़ा मिलेगा!</span>
         </div>
       </div>
     </div>
@@ -485,7 +486,7 @@
       </div>
       <div class="mt-4 sm:mt-5">
         <button onclick="nextCustomerOrder()" class="w-full py-2.5 sm:py-3 bg-amber-500 hover:bg-amber-600 active:scale-95 text-white font-black text-sm sm:text-base rounded-2xl shadow-lg transition cursor-pointer">
-          अगला ग्राहक बुलाएं ➔
+          <span id="nextCustomerText">अगला ग्राहक बुलाएं ➔</span>
         </button>
       </div>
     </div>
@@ -625,6 +626,7 @@
     /* -------------------------------------------------------------
        STATE MANAGEMENT
        ------------------------------------------------------------- */
+    let currentLanguage = localStorage.getItem('tlm-language') === 'en' ? 'en' : 'hi';
     const state = {
       mode: 'shop',
       foodType: 'pizza',
@@ -636,6 +638,7 @@
 
       customer: {
         name: 'भालू दादा',
+        nameEn: 'Grandpa Bear',
         avatar: '🐻',
         targetNum: 2,
         targetDen: 6,
@@ -649,53 +652,116 @@
     const CUSTOMERS_LIST = [
       { 
         name: 'भालू दादा', 
+        nameEn: 'Grandpa Bear',
         avatar: '🐻', 
         speech: 'मुझे बहुत भूख लगी है! मुझे ठीक', 
+        speechEn: "I'm very hungry! I would like exactly",
         num: 2, 
         den: 6, 
-        hint: 'टिप: पिज़्ज़ा को 6 टुकड़ों में काटकर 2 लें, या 3 टुकड़ों में काटकर 1 लें (2/6 = 1/3)!'
+        hint: 'टिप: पिज़्ज़ा को 6 टुकड़ों में काटकर 2 लें, या 3 टुकड़ों में काटकर 1 लें (2/6 = 1/3)!',
+        hintEn: 'Tip: Cut the pizza into 6 slices and take 2, or cut it into 3 slices and take 1 (2/6 = 1/3)!'
       },
       { 
         name: 'चिंटू खरगोश', 
+        nameEn: 'Chintu Rabbit',
         avatar: '🐰', 
         speech: 'मुझे गाजर पिज़्ज़ा खाना है! मुझे ठीक', 
+        speechEn: "I'd like a carrot pizza! Please give me exactly",
         num: 1, 
         den: 2, 
-        hint: 'टिप: पिज़्ज़ा को 2 टुकड़ों में काटकर 1 लें, या 4 टुकड़ों में काटकर 2 लें (1/2 = 2/4)!'
+        hint: 'टिप: पिज़्ज़ा को 2 टुकड़ों में काटकर 1 लें, या 4 टुकड़ों में काटकर 2 लें (1/2 = 2/4)!',
+        hintEn: 'Tip: Cut the pizza into 2 slices and take 1, or cut it into 4 slices and take 2 (1/2 = 2/4)!'
       },
       { 
         name: 'गोलू बंदर', 
+        nameEn: 'Golu Monkey',
         avatar: '🐵', 
         speech: 'मेरी पार्टी के लिए केक चाहिए! मुझे ठीक', 
+        speechEn: "I need a cake for my party! Please give me exactly",
         num: 3, 
         den: 4, 
-        hint: 'टिप: पिज़्ज़ा को 4 टुकड़ों में काटकर 3 लें, या 8 टुकड़ों में काटकर 6 लें (3/4 = 6/8)!'
+        hint: 'टिप: पिज़्ज़ा को 4 टुकड़ों में काटकर 3 लें, या 8 टुकड़ों में काटकर 6 लें (3/4 = 6/8)!',
+        hintEn: 'Tip: Cut the pizza into 4 slices and take 3, or cut it into 8 slices and take 6 (3/4 = 6/8)!'
       },
       { 
         name: 'किटी बिल्ली', 
+        nameEn: 'Kitty Cat',
         avatar: '🐱', 
         speech: 'मलाईदार पनीर पिज़्ज़ा दीजिए! मुझे ठीक', 
+        speechEn: 'Please make me a creamy cheese pizza! I would like exactly',
         num: 1, 
         den: 4, 
-        hint: 'टिप: पिज़्ज़ा को 4 टुकड़ों में काटकर 1 लें (एक-चौथाई / पाव भाग)!'
+        hint: 'टिप: पिज़्ज़ा को 4 टुकड़ों में काटकर 1 लें (एक-चौथाई / पाव भाग)!',
+        hintEn: 'Tip: Cut the pizza into 4 slices and take 1 (one quarter)!'
       },
       { 
         name: 'शेरू शेर', 
+        nameEn: 'Sheru Lion',
         avatar: '🦁', 
         speech: 'जंगल के राजा का ऑर्डर तैयार करो! मुझे ठीक', 
+        speechEn: "Prepare an order for the king of the jungle! I'd like exactly",
         num: 2, 
         den: 3, 
-        hint: 'टिप: पिज़्ज़ा को 3 टुकड़ों में काटकर 2 लें, या 6 टुकड़ों में काटकर 4 लें (2/3 = 4/6)!'
+        hint: 'टिप: पिज़्ज़ा को 3 टुकड़ों में काटकर 2 लें, या 6 टुकड़ों में काटकर 4 लें (2/3 = 4/6)!',
+        hintEn: 'Tip: Cut the pizza into 3 slices and take 2, or cut it into 6 slices and take 4 (2/3 = 4/6)!'
       },
       { 
         name: 'हाथी भैया', 
+        nameEn: 'Brother Elephant',
         avatar: '🐘', 
         speech: 'मेरा बड़ा पेट है! मुझे ठीक', 
+        speechEn: 'I have a big appetite! Please give me exactly',
         num: 4, 
         den: 8, 
-        hint: 'टिप: पिज़्ज़ा को 8 टुकड़ों में काटकर 4 लें, या 2 टुकड़ों में काटकर 1 लें (4/8 = 1/2)!'
+        hint: 'टिप: पिज़्ज़ा को 8 टुकड़ों में काटकर 4 लें, या 2 टुकड़ों में काटकर 1 लें (4/8 = 1/2)!',
+        hintEn: 'Tip: Cut the pizza into 8 slices and take 4, or cut it into 2 slices and take 1 (4/8 = 1/2)!'
       }
     ];
+
+    function renderCustomerOrder() {
+      const customer = state.customer;
+      if (!customer.speech || !customer.speechEn) return;
+      const english = currentLanguage === 'en';
+      const speech = english ? customer.speechEn : customer.speech;
+      const customerName = english ? customer.nameEn : customer.name;
+      document.getElementById('customerTag').textContent = customerName;
+      document.getElementById('customerSpeech').innerHTML = `"${speech} <span class="text-rose-600 bg-rose-100 px-2 py-0.5 rounded-lg border border-rose-300 font-black">${customer.targetNum}/${customer.targetDen}</span> ${english ? 'pizza, please! Cut it with the cutter below, then serve the slices!' : 'पिज़्ज़ा चाहिए! पहले नीचे कटर से पिज़्ज़ा काटो और फिर टुकड़े परोसो!'}`;
+      document.getElementById('customerHintText').textContent = english ? customer.hintEn : customer.hint;
+    }
+
+    function updateCutInstructions() {
+      const step = document.getElementById('stepInstructionText');
+      const hint = document.getElementById('plateHintText');
+      if (state.hasCut) {
+        step.innerHTML = currentLanguage === 'hi'
+          ? 'चरण 2: शाबाश! अब प्लेट में से <b>जितने टुकड़े देने हैं, उन पर क्लिक करो</b>!'
+          : 'Step 2: Great! Click <b>the slices you want to serve</b> on the plate!';
+        hint.textContent = currentLanguage === 'hi' ? 'टुकड़ों पर क्लिक करके प्लेट में चुनें या हटाएं!' : 'Click slices on the plate to select or remove them!';
+      } else {
+        step.innerHTML = currentLanguage === 'hi'
+          ? 'चरण 1: पहले नीचे <b>कटर टूल से पिज़्ज़ा के बराबर भाग (हर)</b> काटो!'
+          : 'Step 1: First, use the cutter below to divide the pizza into <b>equal parts (denominator)</b>!';
+        hint.textContent = currentLanguage === 'hi' ? 'पहले नीचे से कटर चुनें और पिज़्ज़ा काटें!' : 'Choose a cutter below to slice the pizza first!';
+      }
+    }
+
+    function setLanguage(language, persist = true) {
+      currentLanguage = language;
+      if (persist) localStorage.setItem('tlm-language', language);
+      document.documentElement.lang = language;
+      document.querySelectorAll('[data-hi][data-en]').forEach(element => {
+        element.innerHTML = element.dataset[language];
+      });
+      document.getElementById('languageToggle').textContent = language === 'hi' ? 'English' : 'हिंदी';
+      renderCustomerOrder();
+      updateCutInstructions();
+      updateFractionMathDisplay();
+      drawEquivCanvas();
+      document.getElementById('soundBtn').title = language === 'hi' ? 'आवाज़ चालू/बंद' : 'Toggle sound';
+      document.getElementById('topBtnMix').title = language === 'hi' ? 'सब्जियाँ' : 'Vegetables';
+      document.getElementById('topBtnPep').title = language === 'hi' ? 'टमाटर' : 'Tomato';
+      document.getElementById('topBtnChoco').title = language === 'hi' ? 'चॉकलेट' : 'Chocolate';
+    }
 
     /* -------------------------------------------------------------
        CANVAS RENDERING LOGIC (Ultra-Sharp Retina / DPR Engine)
@@ -1007,12 +1073,8 @@
 
       const badge = document.getElementById('badgeCurrentCuts');
       badge.className = 'text-rose-700 bg-white px-2 py-0.5 rounded-md border border-amber-200 font-extrabold text-[11px] whitespace-nowrap';
-      badge.innerText = `कुल ${d} बराबर भाग कटे हैं`;
-
-      document.getElementById('stepInstructionText').innerHTML = `
-        चरण 2: शाबाश! अब प्लेट में से <b>जितने टुकड़े देने हैं, उन पर क्लिक करो</b>!
-      `;
-      document.getElementById('plateHintText').innerText = 'टुकड़ों पर क्लिक करके प्लेट में चुनें या हटाएं!';
+      badge.innerText = currentLanguage === 'hi' ? `कुल ${d} बराबर भाग कटे हैं` : `${d} equal parts have been cut`;
+      updateCutInstructions();
 
       updateFractionMathDisplay();
       drawMainFood();
@@ -1029,12 +1091,8 @@
 
       const badge = document.getElementById('badgeCurrentCuts');
       badge.className = 'text-amber-900 bg-amber-200 px-2 py-0.5 rounded-md border border-amber-300 font-extrabold text-[11px] whitespace-nowrap';
-      badge.innerText = '✂️ साबुत पिज़्ज़ा';
-
-      document.getElementById('stepInstructionText').innerHTML = `
-        चरण 1: पहले नीचे <b>कटर टूल से पिज़्ज़ा के बराबर भाग (हर)</b> काटो!
-      `;
-      document.getElementById('plateHintText').innerText = 'पहले नीचे से कटर चुनें और पिज़्ज़ा काटें!';
+      badge.innerText = currentLanguage === 'hi' ? '✂️ साबुत पिज़्ज़ा' : '✂️ Whole pizza';
+      updateCutInstructions();
 
       updateFractionMathDisplay();
       drawMainFood();
@@ -1074,12 +1132,12 @@
         document.getElementById('displayDecimal').innerText = '0.00';
         document.getElementById('displaySimplified').innerText = '0';
         document.getElementById('fractionProgressBar').style.width = '0%';
-        document.getElementById('stripFractionLabel').innerText = '0 हिस्सा';
-        document.getElementById('fractionHindiName').innerText = 'कटर से पिज़्ज़ा के टुकड़े काटें';
+        document.getElementById('stripFractionLabel').innerText = currentLanguage === 'hi' ? '0 हिस्सा' : '0 parts';
+        document.getElementById('fractionHindiName').innerText = currentLanguage === 'hi' ? 'कटर से पिज़्ज़ा के टुकड़े काटें' : 'Slice the pizza with a cutter';
         
         const badge = document.getElementById('liveMatchBadge');
         badge.className = 'text-[10px] sm:text-[11px] font-black text-amber-800 bg-amber-100 px-2 py-0.5 rounded-lg border border-amber-300';
-        badge.innerText = 'कटर से पिज़्ज़ा काटें';
+        badge.innerText = currentLanguage === 'hi' ? 'कटर से पिज़्ज़ा काटें' : 'Cut the pizza';
         return;
       }
 
@@ -1098,27 +1156,35 @@
       }
 
       document.getElementById('fractionProgressBar').style.width = `${ratio * 100}%`;
-      document.getElementById('stripFractionLabel').innerText = `${num} / ${den} हिस्सा`;
+      document.getElementById('stripFractionLabel').innerText = `${num} / ${den} ${currentLanguage === 'hi' ? 'हिस्सा' : 'parts'}`;
       document.getElementById('fractionHindiName').innerText = getFractionHindiName(num, den);
 
       const targetVal = state.customer.targetNum / state.customer.targetDen;
       const badge = document.getElementById('liveMatchBadge');
       if (Math.abs(ratio - targetVal) < 0.001 && num > 0) {
         badge.className = 'text-[10px] sm:text-[11px] font-black text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-lg border border-emerald-300 animate-bounce';
-        badge.innerText = '🎯 बिल्कुल सही माप! अब परोसें!';
+        badge.innerText = currentLanguage === 'hi' ? '🎯 बिल्कुल सही माप! अब परोसें!' : '🎯 Perfect match! Serve it now!';
       } else if (num === 0) {
         badge.className = 'text-[10px] sm:text-[11px] font-black text-amber-800 bg-amber-100 px-2 py-0.5 rounded-lg border border-amber-300';
-        badge.innerText = 'टुकड़े चुनिए...';
+        badge.innerText = currentLanguage === 'hi' ? 'टुकड़े चुनिए...' : 'Select slices...';
       } else if (ratio < targetVal) {
         badge.className = 'text-[10px] sm:text-[11px] font-black text-sky-800 bg-sky-100 px-2 py-0.5 rounded-lg border border-sky-300';
-        badge.innerText = 'कम है, और टुकड़े चुनिए!';
+        badge.innerText = currentLanguage === 'hi' ? 'कम है, और टुकड़े चुनिए!' : 'Too little, select more slices!';
       } else {
         badge.className = 'text-[10px] sm:text-[11px] font-black text-rose-800 bg-rose-100 px-2 py-0.5 rounded-lg border border-rose-300';
-        badge.innerText = 'ज्यादा हो गया, टुकड़े घटाइए!';
+        badge.innerText = currentLanguage === 'hi' ? 'ज्यादा हो गया, टुकड़े घटाइए!' : 'Too much, remove some slices!';
       }
     }
 
     function getFractionHindiName(n, d) {
+      if (currentLanguage === 'en') {
+        const englishNames = {
+          '0': 'Zero (no slices)', [`${d}/${d}`]: 'One whole pizza',
+          '1/2': 'One half', '1/4': 'One quarter', '2/4': 'Two quarters (one half)',
+          '3/4': 'Three quarters', '1/3': 'One third', '2/3': 'Two thirds'
+        };
+        return `${englishNames[`${n}/${d}`] || englishNames[n] || `${n}/${d} fraction`} (${n}/${d})`;
+      }
       if (n === 0) return 'शून्य (कोई टुकड़ा नहीं)';
       if (n === d) return 'एक पूर्ण पिज़्ज़ा (Full / 1)';
       if (n === 1 && d === 2) return 'आधा पिज़्ज़ा (One Half - 1/2)';
@@ -1139,12 +1205,14 @@
       }
       const num = state.selectedSlices.filter(Boolean).length;
       const den = state.denominator;
-      const text = `${getFractionHindiName(num, den)}, कुल ${den} टुकड़ों में से ${num} टुकड़े चुने गए हैं।`;
+      const text = currentLanguage === 'hi'
+        ? `${getFractionHindiName(num, den)}, कुल ${den} टुकड़ों में से ${num} टुकड़े चुने गए हैं।`
+        : `${getFractionHindiName(num, den)}. ${num} of ${den} slices are selected.`;
 
       if ('speechSynthesis' in window) {
         window.speechSynthesis.cancel();
         const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = 'hi-IN';
+        utter.lang = currentLanguage === 'hi' ? 'hi-IN' : 'en-US';
         utter.rate = 0.9;
         window.speechSynthesis.speak(utter);
       }
@@ -1159,24 +1227,24 @@
 
       state.customer = {
         name: custTemplate.name,
+        nameEn: custTemplate.nameEn,
         avatar: custTemplate.avatar,
+        speech: custTemplate.speech,
+        speechEn: custTemplate.speechEn,
         targetNum: custTemplate.num,
         targetDen: custTemplate.den,
-        hint: custTemplate.hint
+        hint: custTemplate.hint,
+        hintEn: custTemplate.hintEn
       };
 
       document.getElementById('customerAvatar').innerText = custTemplate.avatar;
-      document.getElementById('customerTag').innerText = custTemplate.name;
       document.getElementById('targetNum').innerText = custTemplate.num;
       document.getElementById('targetDen').innerText = custTemplate.den;
-
-      document.getElementById('customerSpeech').innerHTML = `
-        "${custTemplate.speech} <span class="text-rose-600 bg-rose-100 px-2 py-0.5 rounded-lg border border-rose-300 font-black">${custTemplate.num}/${custTemplate.den}</span> पिज़्ज़ा चाहिए! पहले नीचे कटर से पिज़्ज़ा काटो और फिर टुकड़े परोसो!"
-      `;
-      document.getElementById('customerHint').innerHTML = `
-        <i class="fa-solid fa-lightbulb text-amber-500"></i>
-        <span>सलाह: नीचे दिए गए कटर टूल से पहले तय करें कि पिज़्ज़ा के कितने बराबर टुकड़े (हर) काटने हैं!</span>
-      `;
+      renderCustomerOrder();
+      document.getElementById('customerHint').querySelector('i').className = 'fa-solid fa-lightbulb text-amber-500';
+      document.getElementById('customerHintText').textContent = currentLanguage === 'hi'
+        ? `टिप: ${custTemplate.hint.replace(/^टिप:\s*/, '')}`
+        : custTemplate.hintEn;
 
       resetToUncutPizza();
       playBellChime();
@@ -1186,9 +1254,9 @@
       if (!state.hasCut) {
         playWrongBuzzer();
         document.getElementById('celebEmoji').innerText = '✂️';
-        document.getElementById('celebTitle').innerText = 'पिज़्ज़ा काटा नहीं!';
-        document.getElementById('celebMsg').innerText = 'पहले नीचे दिए गए कटर टूल से पिज़्ज़ा के बराबर टुकड़े (हर) काटें!';
-        document.getElementById('celebPoints').innerText = 'कटर चुनें!';
+        document.getElementById('celebTitle').innerText = currentLanguage === 'hi' ? 'पिज़्ज़ा काटा नहीं!' : 'The pizza is not cut yet!';
+        document.getElementById('celebMsg').innerText = currentLanguage === 'hi' ? 'पहले नीचे दिए गए कटर टूल से पिज़्ज़ा के बराबर टुकड़े (हर) काटें!' : 'First use the cutter below to divide the pizza into equal parts (denominator).';
+        document.getElementById('celebPoints').innerText = currentLanguage === 'hi' ? 'कटर चुनें!' : 'Choose a cutter!';
         document.getElementById('celebrationModal').classList.remove('hidden');
         return;
       }
@@ -1207,15 +1275,21 @@
 
         let bonusMsg = '';
         if (curDen !== targetDen) {
-          bonusMsg = `🎉 अद्भुत बुद्धिमत्ता! आपने तुल्य भिन्न (${curNum}/${curDen} = ${targetNum}/${targetDen}) बनाकर दिया! दोनों में बराबर पिज़्ज़ा मिला!`;
+          bonusMsg = currentLanguage === 'hi'
+            ? `🎉 अद्भुत बुद्धिमत्ता! आपने तुल्य भिन्न (${curNum}/${curDen} = ${targetNum}/${targetDen}) बनाकर दिया! दोनों में बराबर पिज़्ज़ा मिला!`
+            : `🎉 Brilliant! You made equivalent fractions (${curNum}/${curDen} = ${targetNum}/${targetDen})! Both servings are equal!`;
         } else {
-          bonusMsg = `बिल्कुल सही! आपने ${curDen} बराबर टुकड़े करके सही ${curNum} टुकड़े परोसे।`;
+          bonusMsg = currentLanguage === 'hi'
+            ? `बिल्कुल सही! आपने ${curDen} बराबर टुकड़े करके सही ${curNum} टुकड़े परोसे।`
+            : `Exactly right! You cut ${curDen} equal slices and served ${curNum}.`;
         }
 
         document.getElementById('celebEmoji').innerText = '🎉';
-        document.getElementById('celebTitle').innerText = 'लाजवाब शेफ!';
-        document.getElementById('celebMsg').innerText = `${state.customer.name} को सही ${targetNum}/${targetDen} हिस्सा मिल गया। ${bonusMsg}`;
-        document.getElementById('celebPoints').innerText = '+10 स्टार्स मिले ⭐';
+        document.getElementById('celebTitle').innerText = currentLanguage === 'hi' ? 'लाजवाब शेफ!' : 'Amazing chef!';
+        document.getElementById('celebMsg').innerText = currentLanguage === 'hi'
+          ? `${state.customer.name} को सही ${targetNum}/${targetDen} हिस्सा मिल गया। ${bonusMsg}`
+          : `${state.customer.nameEn} got the correct ${targetNum}/${targetDen} fraction. ${bonusMsg}`;
+        document.getElementById('celebPoints').innerText = currentLanguage === 'hi' ? '+10 स्टार्स मिले ⭐' : '+10 stars ⭐';
         document.getElementById('celebrationModal').classList.remove('hidden');
 
         playBellChime();
@@ -1223,17 +1297,19 @@
         playWrongBuzzer();
         let hint = '';
         if (curNum === 0) {
-          hint = `आपने अभी कोई टुकड़ा नहीं चुना है! टुकड़ों पर क्लिक करके प्लेट में चुनिए।`;
+          hint = currentLanguage === 'hi' ? 'आपने अभी कोई टुकड़ा नहीं चुना है! टुकड़ों पर क्लिक करके प्लेट में चुनिए।' : 'You have not selected any slices yet! Click slices on the plate to choose them.';
         } else if (userValue < targetValue) {
-          hint = `आपने ${curNum}/${curDen} दिया है, यह कम है। कुछ और टुकड़े चुनिए!`;
+          hint = currentLanguage === 'hi' ? `आपने ${curNum}/${curDen} दिया है, यह कम है। कुछ और टुकड़े चुनिए!` : `You served ${curNum}/${curDen}, which is too little. Select a few more slices!`;
         } else {
-          hint = `आपने ${curNum}/${curDen} दिया है, यह ज्यादा है। कुछ टुकड़े हटाइए!`;
+          hint = currentLanguage === 'hi' ? `आपने ${curNum}/${curDen} दिया है, यह ज्यादा है। कुछ टुकड़े हटाइए!` : `You served ${curNum}/${curDen}, which is too much. Remove a few slices!`;
         }
 
         document.getElementById('celebEmoji').innerText = '🤔';
-        document.getElementById('celebTitle').innerText = 'ओह, थोड़ा गलत हो गया!';
-        document.getElementById('celebMsg').innerText = `${hint} (ग्राहक को ${targetNum}/${targetDen} चाहिए)`;
-        document.getElementById('celebPoints').innerText = 'दोबारा कोशिश करें!';
+        document.getElementById('celebTitle').innerText = currentLanguage === 'hi' ? 'ओह, थोड़ा गलत हो गया!' : 'Oops, not quite right!';
+        document.getElementById('celebMsg').innerText = currentLanguage === 'hi'
+          ? `${hint} (ग्राहक को ${targetNum}/${targetDen} चाहिए)`
+          : `${hint} (The customer asked for ${targetNum}/${targetDen}.)`;
+        document.getElementById('celebPoints').innerText = currentLanguage === 'hi' ? 'दोबारा कोशिश करें!' : 'Try again!';
         document.getElementById('celebrationModal').classList.remove('hidden');
       }
     }
@@ -1303,6 +1379,9 @@
 
       document.getElementById('lblEqA').innerText = `${state.equivA.num}/${state.equivA.den}`;
       document.getElementById('lblEqB').innerText = `${state.equivB.num}/${state.equivB.den}`;
+      document.getElementById('equivVerdictText').innerHTML = currentLanguage === 'hi'
+        ? `जादू! <span class="text-rose-600 font-black text-sm sm:text-base" id="lblEqA">${state.equivA.num}/${state.equivA.den}</span> और <span class="text-indigo-600 font-black text-sm sm:text-base" id="lblEqB">${state.equivB.num}/${state.equivB.den}</span> दोनों बिल्कुल <b>बराबर (तुल्य भिन्न)</b> हैं! खाने के लिए दोनों में बराबर पिज़्ज़ा मिलेगा!`
+        : `Magic! <span class="text-rose-600 font-black text-sm sm:text-base" id="lblEqA">${state.equivA.num}/${state.equivA.den}</span> and <span class="text-indigo-600 font-black text-sm sm:text-base" id="lblEqB">${state.equivB.num}/${state.equivB.den}</span> are exactly <b>equal (equivalent fractions)</b>! Both pizzas provide the same amount to eat!`;
     }
 
     function setFoodType(type) {
@@ -1341,9 +1420,14 @@
     }
 
     /* Boot sequence */
+    document.getElementById('languageToggle').addEventListener('click', () => {
+      setLanguage(currentLanguage === 'hi' ? 'en' : 'hi');
+    });
+
     window.onload = function () {
       initCanvas();
       generateNewCustomerOrder();
+      setLanguage(currentLanguage, false);
     };
   </script>
 </body>

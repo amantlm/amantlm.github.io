@@ -1457,6 +1457,8 @@
         // Language Switcher Handler
         function toggleLanguage() {
             currentLang = currentLang === 'hi' ? 'en' : 'hi';
+            localStorage.setItem('tlm-language', currentLang);
+            document.documentElement.lang = currentLang;
             document.getElementById('lang-label').textContent = currentLang === 'hi' ? 'English' : 'हिन्दी';
 
             // Update main labels
@@ -1506,6 +1508,7 @@
         window.addEventListener('DOMContentLoaded', () => {
             renderOrganelleKeyButtons();
             selectOrganelle('cell_wall');
+            if (localStorage.getItem('tlm-language') === 'en') toggleLanguage();
         });
     </script>
 </body>

@@ -182,7 +182,7 @@ h1{letter-spacing:-1.8px;font-weight:800}
 <footer class="footer"><div class="wrap footerInner"><div><strong>Aman TLM</strong><br><span data-hi="सीखो • खेलो • खुद खोजो" data-en="Learn • Play • Discover">सीखो • खेलो • खुद खोजो</span><br><span data-hi="Created by Aman Singhal" data-en="Created by Aman Singhal">Created by Aman Singhal</span></div><div><span data-hi="स्वतंत्र शैक्षिक परियोजना — किसी सरकारी संस्थान की आधिकारिक वेबसाइट नहीं।" data-en="Independent educational project — not an official government website.">स्वतंत्र शैक्षिक परियोजना — किसी सरकारी संस्थान की आधिकारिक वेबसाइट नहीं।</span><br><span>© <span id="year"></span> Aman TLM</span><br><a href="https://www.instagram.com/theamansinghal/" target="_blank" rel="noopener" style="color:var(--cyan)">Instagram: @theamansinghal</a></div></div></footer>
 <script>
 (()=>{
-  let lang='hi', active='all';
+  let lang=localStorage.getItem('tlm-language')==='en'?'en':'hi', active='all';
   const $=id=>document.getElementById(id);
   $('year').textContent=new Date().getFullYear();
 
@@ -252,8 +252,9 @@ h1{letter-spacing:-1.8px;font-weight:800}
     icon.outerHTML=previewMarkup(icon.dataset.previewId);
   });
 
-  function setLang(next){
+  function setLang(next,persist=true){
     lang=next;
+    if(persist)localStorage.setItem('tlm-language',lang);
     document.documentElement.lang=lang;
     document.querySelectorAll('[data-hi][data-en]').forEach(el=>{
       if(el.tagName==='OPTION'){
@@ -353,7 +354,7 @@ h1{letter-spacing:-1.8px;font-weight:800}
             </div>
           </article>`;
         }).join('');
-        setLang(lang);
+        setLang(lang,false);
         bindShareButtons();
       }
     } catch(e) {
@@ -373,7 +374,7 @@ h1{letter-spacing:-1.8px;font-weight:800}
 
   bindCardNavigation();
   bindShareButtons();
-  setLang('hi');
+  setLang(lang);
   loadTLMs();
 })();
 </script>

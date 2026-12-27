@@ -644,7 +644,7 @@
   const dynamicNote = document.getElementById('dynamicNote');
   const toggleAnimBtn = document.getElementById('toggleAnimBtn');
 
-  let lang = 'hi'; // 'hi' or 'en'
+  let lang = localStorage.getItem('tlm-language') === 'en' ? 'en' : 'hi'; // 'hi' or 'en'
   let cylinderType = 'closed';
   let isPaperMode = false;
   let animId = null;
@@ -657,6 +657,7 @@
 
   function toggleLanguage() {
     lang = (lang === 'hi') ? 'en' : 'hi';
+    localStorage.setItem('tlm-language', lang);
     document.getElementById('langBtn').textContent = (lang === 'hi') ? '🌐 English' : '🌐 हिंदी';
     updateStaticLanguageText();
     drawScene();
@@ -664,6 +665,7 @@
   }
 
   function updateStaticLanguageText() {
+    document.documentElement.lang = lang;
     const isHi = (lang === 'hi');
     document.getElementById('hdrTitle').textContent = isHi
       ? 'बेलन (Cylinder) : इंटरएक्टिव 3D लैब और 2D जाल (Net)'
