@@ -120,99 +120,88 @@
 
   const style = document.createElement('style');
   style.textContent = `
-    #tlm-global-header {
-      position: relative;
+    #tlm-page-controls {
       box-sizing: border-box;
       width: 100%;
-      padding: 10px clamp(12px, 3vw, 28px);
-      color: #f8fafc;
-      background: rgba(15, 23, 42, .97);
-      border-bottom: 1px solid rgba(148, 163, 184, .35);
-      box-shadow: 0 5px 18px rgba(15, 23, 42, .18);
+      padding: 8px clamp(12px, 3vw, 28px);
+      color: inherit;
       font: 500 14px/1.4 system-ui, sans-serif;
-      backdrop-filter: blur(12px);
     }
-    #tlm-global-header *,
-    #tlm-global-header *::before,
-    #tlm-global-header *::after { box-sizing: border-box; }
-    #tlm-global-header .tlm-header-row {
+    #tlm-page-controls *,
+    #tlm-page-controls *::before,
+    #tlm-page-controls *::after { box-sizing: border-box; }
+    #tlm-page-controls .tlm-header-row {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       max-width: 1280px;
       margin: 0 auto;
       flex-wrap: wrap;
     }
-    #tlm-global-header .tlm-header-home,
-    #tlm-global-header .tlm-header-language,
-    #tlm-global-header .tlm-header-guide {
+    #tlm-page-controls .tlm-header-home,
+    #tlm-page-controls .tlm-header-language,
+    #tlm-page-controls .tlm-header-guide {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: 40px;
-      padding: 8px 13px;
-      border: 1px solid rgba(203, 213, 225, .55);
-      border-radius: 999px;
-      color: #f8fafc;
-      background: #1e293b;
+      min-height: 36px;
+      padding: 7px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      color: inherit;
+      background: transparent;
       font: 700 13px/1.2 system-ui, sans-serif;
       text-decoration: none;
       white-space: nowrap;
     }
-    #tlm-global-header .tlm-header-home { background: #334155; }
-    #tlm-global-header .tlm-header-language,
-    #tlm-global-header .tlm-header-guide { cursor: pointer; }
-    #tlm-global-header .tlm-header-home:hover,
-    #tlm-global-header .tlm-header-language:hover,
-    #tlm-global-header .tlm-header-guide:hover { background: #475569; }
-    #tlm-global-header .tlm-header-home:focus-visible,
-    #tlm-global-header .tlm-header-language:focus-visible,
-    #tlm-global-header .tlm-header-guide:focus-visible { outline: 3px solid #38bdf8; outline-offset: 2px; }
-    #tlm-global-header .tlm-header-meta {
+    #tlm-page-controls .tlm-header-home,
+    #tlm-page-controls .tlm-header-language,
+    #tlm-page-controls .tlm-header-guide { border-radius: 8px; }
+    #tlm-page-controls .tlm-header-language,
+    #tlm-page-controls .tlm-header-guide { cursor: pointer; }
+    #tlm-page-controls .tlm-header-home:hover,
+    #tlm-page-controls .tlm-header-language:hover,
+    #tlm-page-controls .tlm-header-guide:hover { background: rgba(127, 127, 127, .12); }
+    #tlm-page-controls .tlm-header-home:focus-visible,
+    #tlm-page-controls .tlm-header-language:focus-visible,
+    #tlm-page-controls .tlm-header-guide:focus-visible { outline: 3px solid #38bdf8; outline-offset: 2px; }
+    #tlm-page-controls .tlm-header-meta {
       display: flex;
       align-items: center;
       gap: 7px;
       flex: 1 1 180px;
       flex-wrap: wrap;
     }
-    #tlm-global-header .tlm-header-badge {
-      padding: 5px 10px;
-      border: 1px solid rgba(203, 213, 225, .25);
-      border-radius: 999px;
-      color: #e2e8f0;
-      background: rgba(51, 65, 85, .8);
+    #tlm-page-controls .tlm-header-badge {
+      color: inherit;
       font-size: 12px;
       font-weight: 700;
       white-space: nowrap;
     }
-    #tlm-global-header .tlm-header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    #tlm-global-header .tlm-header-guide-text {
+    #tlm-page-controls .tlm-header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    #tlm-page-controls .tlm-header-guide-text {
       max-width: 1280px;
       margin: 8px auto 0;
-      padding: 10px 13px;
-      border: 1px solid rgba(203, 213, 225, .25);
-      border-radius: 12px;
-      color: #e2e8f0;
-      background: #1e293b;
+      padding: 8px 0;
+      color: inherit;
     }
-    #tlm-global-header .tlm-header-guide-text[hidden] { display: none !important; }
+    #tlm-page-controls .tlm-header-guide-text[hidden] { display: none !important; }
     .tlm-native-language-control { display: none !important; }
     @media (max-width: 560px) {
-      #tlm-global-header { padding: 8px 10px; }
-      #tlm-global-header .tlm-header-row { gap: 7px; }
-      #tlm-global-header .tlm-header-home { margin-right: auto; }
-      #tlm-global-header .tlm-header-meta { flex-basis: 100%; order: 3; }
-      #tlm-global-header .tlm-header-badge { font-size: 11px; }
-      #tlm-global-header .tlm-header-language,
-      #tlm-global-header .tlm-header-guide,
-      #tlm-global-header .tlm-header-home { min-height: 38px; padding: 7px 10px; }
+      #tlm-page-controls { padding: 8px 10px; }
+      #tlm-page-controls .tlm-header-row { gap: 7px; }
+      #tlm-page-controls .tlm-header-home { margin-right: auto; }
+      #tlm-page-controls .tlm-header-meta { flex-basis: 100%; order: 3; }
+      #tlm-page-controls .tlm-header-badge { font-size: 11px; }
+      #tlm-page-controls .tlm-header-language,
+      #tlm-page-controls .tlm-header-guide,
+      #tlm-page-controls .tlm-header-home { min-height: 36px; padding: 7px 10px; }
     }
   `;
   document.head.appendChild(style);
 
-  const header = document.createElement('nav');
-  header.id = 'tlm-global-header';
-  header.setAttribute('aria-label', 'Activity navigation');
+  const controls = document.createElement('div');
+  controls.id = 'tlm-page-controls';
 
   const row = document.createElement('div');
   row.className = 'tlm-header-row';
@@ -263,8 +252,8 @@
 
   row.append(homeLink, meta, actions);
   actions.append(languageButton, guideButton);
-  header.append(row, guideText);
-  document.body.prepend(header);
+  controls.append(row, guideText);
+  document.body.prepend(controls);
 
   function getLanguage() {
     const saved = localStorage.getItem('tlm-language');
