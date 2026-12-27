@@ -121,9 +121,7 @@
   const style = document.createElement('style');
   style.textContent = `
     #tlm-global-header {
-      position: sticky;
-      top: 0;
-      z-index: 9999;
+      position: relative;
       box-sizing: border-box;
       width: 100%;
       padding: 10px clamp(12px, 3vw, 28px);
