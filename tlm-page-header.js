@@ -3,6 +3,7 @@
     'Magic Fraction Bakery.html': {
       grade: '4–6',
       subject: 'math',
+      pageHeader: 'body > header',
       guide: {
         hi: 'ऑर्डर के अनुसार सही भिन्न के टुकड़े चुनें और केक तैयार करें।',
         en: 'Choose the fraction pieces that match the order and prepare the cake.'
@@ -27,6 +28,7 @@
     'जादुई_गिनतारा_प्राथमिक_स्थानीय_मान_डिजिटल_टीएलएम.html': {
       grade: '1–5',
       subject: 'math',
+      pageHeader: 'body > header',
       guide: {
         hi: 'मोती खिसकाकर संख्या बनाएँ और स्थान-मूल्य का अभ्यास करें।',
         en: 'Move the beads to make numbers and practise place value.'
@@ -35,6 +37,7 @@
     'ORBITA_Solar_System_FINAL-1.html': {
       grade: '3–8',
       subject: 'science',
+      pageHeader: 'header.topbar',
       guide: {
         hi: 'ग्रह चुनें, उसकी कक्षा देखें और मिशन या गति नियंत्रण आज़माएँ।',
         en: 'Select a planet, explore its orbit and try the mission or speed controls.'
@@ -59,6 +62,7 @@
     'cylinder-tlm.html': {
       grade: '8',
       subject: 'math',
+      pageHeader: '.container > header',
       guide: {
         hi: 'बेलन के माप बदलें, जाल खोलें और सूत्रों को क्विज़ में आज़माएँ।',
         en: 'Adjust the cylinder, unfold its net and try the formulas in the quiz.'
@@ -83,6 +87,7 @@
     'Photosynthesis_lab.html': {
       grade: '4–8',
       subject: 'science',
+      pageHeader: 'body > header',
       guide: {
         hi: 'धूप, पानी और CO₂ के नियंत्रण बदलें और पौधे में होने वाले बदलाव देखें।',
         en: 'Adjust sunlight, water and CO₂ controls and observe what changes in the plant.'
@@ -91,6 +96,7 @@
     'indian_judiciary.html': {
       grade: '6–10',
       subject: 'social',
+      pageHeader: 'body > header',
       guide: {
         hi: 'अदालतों के स्तर देखें, केस की अपील यात्रा चलाएँ और जज क्विज़ हल करें।',
         en: 'Explore court levels, follow a case appeal and try the judge quiz.'
@@ -99,6 +105,7 @@
     'plant_cell.html': {
       grade: '6–9',
       subject: 'science',
+      pageHeader: 'body > header',
       guide: {
         hi: 'कोशिका के किसी अंग को चुनें, उसका काम जानें या पहचान वाला खेल खेलें।',
         en: 'Select a cell organelle to learn its role, or play the identification game.'
@@ -118,13 +125,19 @@
     return;
   }
 
+  const pageHeader = page.pageHeader ? document.querySelector(page.pageHeader) : null;
+  if (page.pageHeader && !pageHeader) {
+    console.error(`Missing branded page header on ${fileName}`);
+    return;
+  }
+
   const style = document.createElement('style');
   style.textContent = `
     #tlm-page-controls {
       box-sizing: border-box;
       width: 100%;
       padding: 8px clamp(12px, 3vw, 28px);
-      color: inherit;
+      color: inherit !important;
       font: 500 14px/1.4 system-ui, sans-serif;
     }
     #tlm-page-controls *,
@@ -187,6 +200,28 @@
     }
     #tlm-page-controls .tlm-header-guide-text[hidden] { display: none !important; }
     .tlm-native-language-control { display: none !important; }
+    .tlm-plain-page-header {
+      position: static !important;
+      inset: auto !important;
+      z-index: auto !important;
+      display: block !important;
+      width: 100% !important;
+      margin: 0 auto 8px !important;
+      padding: 8px 16px !important;
+      color: inherit;
+      background: transparent !important;
+      background-image: none !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    .tlm-plain-page-header > div {
+      display: block !important;
+      width: 100%;
+    }
+    .tlm-plain-page-header .text-amber-100 { color: #92400e !important; }
     @media (max-width: 560px) {
       #tlm-page-controls { padding: 8px 10px; }
       #tlm-page-controls .tlm-header-row { gap: 7px; }
@@ -240,6 +275,12 @@
     button.style.setProperty('display', 'none', 'important');
     button.classList.add('tlm-native-language-control');
   });
+  if (pageHeader) {
+    pageHeader.classList.add('tlm-plain-page-header');
+    if (fileName === 'Magic Fraction Bakery.html') {
+      pageHeader.classList.remove('bg-amber-600', 'text-white', 'shadow-lg', 'border-b-4', 'border-amber-800', 'sticky', 'top-0', 'z-40');
+    }
+  }
   if (originalNav) {
     const remaining = Array.from(originalNav.children).filter(child =>
       child !== homeLink && !child.hidden
