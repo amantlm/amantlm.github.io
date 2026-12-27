@@ -363,6 +363,11 @@ h1{letter-spacing:-1.8px;font-weight:800}
   }
 
   $('langBtn').addEventListener('click',()=>setLang(lang==='hi'?'en':'hi'));
+  window.addEventListener('storage',event=>{
+    if(event.key==='tlm-language' && (event.newValue==='hi'||event.newValue==='en') && event.newValue!==lang){
+      setLang(event.newValue,false);
+    }
+  });
   $('menuBtn').addEventListener('click',()=>$('navlinks').classList.toggle('open'));
   document.querySelectorAll('#navlinks a').forEach(a=>a.addEventListener('click',()=>$('navlinks').classList.remove('open')));
   document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{
