@@ -467,7 +467,7 @@
     </div>
     <div class="header-actions">
       <button class="top-btn lang-btn" id="langBtn" onclick="toggleLanguage()">🌐 English</button>
-      <button class="top-btn" id="homeBtn" onclick="goHome()">🏠 होमपेज</button>
+      <a class="top-btn" id="homeBtn" href="index.html">← Back to Home</a>
     </div>
   </header>
 
@@ -623,16 +623,6 @@
 </div>
 
 <script>
-  const HOME_URL = "index.html";
-
-  function goHome() {
-    if (document.referrer && document.referrer !== window.location.href) {
-      window.history.back();
-    } else {
-      window.location.href = HOME_URL;
-    }
-  }
-
   const canvas = document.getElementById('tlmCanvas');
   const ctx = canvas.getContext('2d');
 
@@ -682,7 +672,7 @@
       ? 'प्रकार चुनें, बेलन को खोलकर सूत्र समझें और पानी भरकर आयतन (Volume) का परीक्षण करें'
       : 'Select cylinder type, unfold the 2D net to derive formulas, and fill water to explore volume';
 
-    document.getElementById('homeBtn').textContent = isHi ? '🏠 होमपेज' : '🏠 Homepage';
+    document.getElementById('homeBtn').textContent = '← Back to Home';
 
     document.getElementById('typeClosed').innerHTML = isHi
       ? '🥫 बंद बेलन (Closed Tank)<br><small>दोनों तरफ ढक्कन (2 वृत्त)</small>'
