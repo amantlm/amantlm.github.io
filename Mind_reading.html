@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Mind-Reading Game | Aman Singhal</title>
+    <title>Number Guessing Trick | Aman Singhal</title>
     <style>
         :root {
             --bg-color: #05050a;
@@ -299,10 +299,11 @@
     </style>
 </head>
 <body>
+        <nav aria-label="Page navigation" style="box-sizing:border-box;padding:12px 16px 0;max-width:1280px;margin:0 auto;width:100%;"><a href="index.html" style="display:inline-flex;align-items:center;padding:9px 14px;border:1px solid #cbd5e1;border-radius:999px;background:#fff;color:#0f172a;text-decoration:none;font:600 14px/1.2 system-ui,sans-serif;box-shadow:0 4px 12px rgba(0,0,0,.14)">← Back to Home</a></nav>
 
     <header>
-        <h1>🧠 AI Mind-Reading Engine</h1>
-        <p class="subtitle">Neural Network Subconscious Decoder</p>
+        <h1>🧠 Number Guessing Trick</h1>
+        <p class="subtitle">Six yes/no cards reveal your number • छह हाँ/नहीं कार्डों से संख्या पहचानें</p>
     </header>
 
     <div class="container">
@@ -310,9 +311,9 @@
         <div id="screen-welcome" class="screen active">
             <div class="instruction-box">
                 <h2>चुनौती के लिए तैयार हैं?</h2>
-                <p>1 से 63 के बीच मन में कोई भी एक संख्या (Number) सोच लीजिए। AI आपके दिमाग की तरंगों को स्कैन करके सही नंबर ढूंढ निकालेगा!</p>
+                <p>1 से 63 के बीच कोई संख्या सोचिए। छह कार्डों पर बताइए कि आपकी संख्या उनमें है या नहीं—आपके जवाबों से संख्या पहचान ली जाएगी।</p>
             </div>
-            <button class="btn btn-primary" onclick="startGame()">दिमाग पढ़ना शुरू करो</button>
+            <button class="btn btn-primary" onclick="startGame()">संख्या पहचानना शुरू करें</button>
         </div>
 
         <!-- Screen 2: Question Cards -->
@@ -324,7 +325,7 @@
                 </div>
             </div>
             <div class="instruction-box" style="padding: 15px; margin-bottom: 20px;">
-                <p style="font-size: 1rem;">क्या आपका सोचा हुआ नंबर इस कार्ड में **मौजूद** है?</p>
+                <p style="font-size: 1rem;">क्या आपकी सोची हुई संख्या इस कार्ड में मौजूद है?</p>
             </div>
             <div class="btn-group">
                 <button class="btn btn-yes" onclick="handleAnswer(true)">हाँ (Yes)</button>
@@ -341,8 +342,8 @@
         <!-- Screen 4: Result -->
         <div id="screen-result" class="screen">
             <div class="instruction-box">
-                <h2>AI ने आपके मन की बात पढ़ ली!</h2>
-                <p>आपने अपने मन में यह संख्या सोची थी:</p>
+                <h2>आपकी संख्या पहचान ली!</h2>
+                <p>आपकी सोची हुई संख्या:</p>
             </div>
             <div class="result-number" id="final-number">0</div>
             <button class="btn btn-primary" onclick="resetGame()">दोबारा खेलें</button>
@@ -413,11 +414,11 @@
             showScreen('screen-scanning');
             const logs = document.getElementById('scan-logs');
             const messages = [
-                "Scanning Neural Pathways...",
-                "Decoding Subconscious Frequency...",
-                "Analyzing Brainwave Patterns...",
-                "Extracting Number from Memory...",
-                "Success! Result Found."
+                "Checking your yes/no answers...",
+                "Adding the values of selected cards...",
+                "Calculating your number...",
+                "Preparing your result...",
+                "Your number is ready."
             ];
             
             let i = 0;
